@@ -10,7 +10,10 @@ import { Panel } from "@/shared/ui/panel";
 import { ErrorState, LoadingState } from "@/shared/ui/query-state";
 
 const INTEGRATIONS = [
-  ["Mesin AI", "Aturan deterministik; narasi dapat dibantu OpenAI jika kunci API tersedia."],
+  [
+    "Mesin AI",
+    "Kelayakan ditentukan aturan deterministik; pencocokan asesor dan narasi dibantu OpenAI jika kunci API tersedia.",
+  ],
   ["WhatsApp & email", "Penyedia simulasi. Tidak ada pesan yang benar-benar dikirim."],
   ["Persetujuan", "Setiap pengiriman memerlukan tinjauan dan persetujuan manusia."],
   ["Data", "PostgreSQL, terisolasi per perusahaan."],

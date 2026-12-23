@@ -18,9 +18,14 @@ class Settings(BaseSettings):
     mail_from: str | None = None
     # Demo tools (reset, simulated replies). Never available in production.
     demo_mode: bool = True
-    # Optional: rewrites the screening explanation; scoring stays deterministic.
+    # Optional: scores assessor fit and rewrites the screening explanation. Screening and
+    # lead scores stay deterministic; without a key the rules do everything.
     openai_api_key: SecretStr | None = None
     openai_model: str = "gpt-4.1-mini"
+    # The default admin, created once by ``python -m app.admin``; unset means none.
+    admin_email: str | None = None
+    admin_password: SecretStr | None = None
+    admin_company: str = "LSP MKS"
 
     @property
     def demo_enabled(self) -> bool:

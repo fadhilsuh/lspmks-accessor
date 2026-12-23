@@ -93,7 +93,8 @@ async def seed_business_data(db: AsyncSession) -> None:
     assessors[0].current_candidates = 5
     await db.flush()
     for candidate in candidates:
-        await matching.recalculate(db, candidate)
+        # The dataset is fixed: seeding never calls the model.
+        await matching.recalculate(db, candidate, use_llm=False)
     await db.flush()
     await db.execute(delete(ActivityLog))
     for candidate in candidates[1:11]:

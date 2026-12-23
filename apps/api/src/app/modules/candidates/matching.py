@@ -4,6 +4,7 @@ import hashlib
 import json
 import uuid
 from datetime import UTC, datetime
+from typing import Any
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.activity.service import log
 from app.modules.assessors.models import Assessor, AssessorAvailability
 from app.modules.assessors.schemas import AssessorOut
-from app.modules.candidates import rules
+from app.modules.candidates import ai, rules
 from app.modules.candidates.models import AssessorMatch, Candidate, Certification
 from app.modules.candidates.schemas import MatchingListOut, MatchingRowOut, MatchSummaryOut
 
@@ -35,7 +36,50 @@ async def assessor_fingerprint(db: AsyncSession) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
-async def recalculate(db: AsyncSession, candidate: Candidate) -> None:
+# The model judges at most this many, the best by the rules, to bound the prompt.
+SHORTLIST = 20
+
+
+async def score_assessors(
+    candidate: Candidate, assessors: list[Assessor], *, use_llm: bool
+) -> tuple[list[tuple[Assessor, dict[str, Any]]], str]:
+    """(assessor, score parts) pairs and the engine label.
+
+    The model judges fit; availability and capacity stay facts from the rules.
+    """
+    scored = [(assessor, rules.match_score(candidate, assessor)) for assessor in assessors]
+    if not use_llm or ai.settings.openai_api_key is None or not scored:
+        return scored, ai.DETERMINISTIC
+    shortlist = sorted(scored, key=lambda pair: -pair[1]["score"])[:SHORTLIST]
+    found = await ai.assess(
+        {
+            "certification": candidate.certification_selected,
+            "industry": candidate.industry,
+            "position": candidate.position,
+            "years_experience": candidate.years_experience,
+            "skills": candidate.intelligence.get("screening", {}).get("skills", []),
+        },
+        [
+            {
+                "specialization": assessor.specialization,
+                "industry_expertise": assessor.industry_expertise,
+                "certifications": assessor.certifications,
+                "years_experience": assessor.years_experience,
+            }
+            for assessor, _ in shortlist
+        ],
+    )
+    if found is None:
+        return scored, ai.FALLBACK
+    judged = []
+    for (assessor, parts), assessment in zip(shortlist, found, strict=True):
+        merged = {**parts, **assessment.model_dump(exclude={"ref"})}
+        merged["score"] = sum(v for k, v in merged.items() if k.endswith("_score"))
+        judged.append((assessor, merged))
+    return judged, ai.ASSISTED
+
+
+async def recalculate(db: AsyncSession, candidate: Candidate, *, use_llm: bool = True) -> None:
     """Replace the candidate's saved recommendations. Never changes the assignment."""
     candidate.intelligence = {
         **candidate.intelligence,
@@ -58,13 +102,14 @@ async def recalculate(db: AsyncSession, candidate: Candidate) -> None:
             .order_by(Assessor.id)
         )
     ).all()
+    scored, engine = await score_assessors(candidate, list(assessors), use_llm=use_llm)
+    candidate.intelligence = {
+        **candidate.intelligence,
+        "matching": {**candidate.intelligence["matching"], "engine": engine},
+    }
     db.add_all(
-        AssessorMatch(
-            candidate_id=candidate.id,
-            assessor_id=assessor.id,
-            **rules.match_score(candidate, assessor),
-        )
-        for assessor in assessors
+        AssessorMatch(candidate_id=candidate.id, assessor_id=assessor.id, **parts)
+        for assessor, parts in scored
     )
     log(
         db,

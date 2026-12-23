@@ -1,9 +1,12 @@
 """Candidates, assessors, import and matching against the seeded demo company."""
 
 import io
+import json
 
+import httpx
 import pytest
 from openpyxl import Workbook
+from pydantic import SecretStr
 from sqlalchemy import func, select
 
 from app.modules.activity.models import ActivityLog
@@ -225,9 +228,6 @@ async def test_template_downloads_as_an_importable_workbook(client, headers) -> 
 
 
 async def test_openai_failure_keeps_the_deterministic_text(client, headers, monkeypatch) -> None:
-    import httpx
-    from pydantic import SecretStr
-
     async def unavailable(*args, **kwargs):
         raise httpx.ConnectError("offline")
 
@@ -238,3 +238,51 @@ async def test_openai_failure_keeps_the_deterministic_text(client, headers, monk
     monkeypatch.setattr(ai.httpx, "AsyncClient", Offline)
     text, engine = await ai.narrative("penjelasan")
     assert (text, engine) == ("penjelasan", ai.FALLBACK)
+
+
+async def test_llm_scores_assessor_fit_and_keeps_capacity_facts(
+    client, headers, monkeypatch
+) -> None:
+    candidate = await andi(client, headers)
+    before = {m["assessor_id"]: m for m in candidate["matches"]}
+    sent = []
+
+    async def reply(system, user, **options):
+        sent.append(user)
+        matches = [
+            {
+                "ref": item["ref"],
+                "specialization_score": 1,
+                "industry_score": 2,
+                "certification_score": 3,
+                "experience_score": 4,
+                "reasoning": "Alasan dari model",
+            }
+            for item in json.loads(user)["assessors"]
+        ]
+        return json.dumps({"matches": matches})
+
+    monkeypatch.setattr(ai.settings, "openai_api_key", SecretStr("test-key"))
+    monkeypatch.setattr(ai, "_complete", reply)
+    path = f"{API}/candidates/{candidate['id']}/match"
+    matches = (await client.post(path, headers=headers)).json()["matches"]
+    assert matches and candidate["name"] not in sent[0]
+    for match in matches:
+        old = before[match["assessor_id"]]
+        assert match["reasoning"] == "Alasan dari model"
+        assert match["capacity_score"] == old["capacity_score"]
+        assert match["score"] == 10 + old["availability_score"] + old["capacity_score"]
+
+
+@pytest.mark.parametrize("answer", [None, "not json", '{"matches": []}'])
+async def test_unusable_llm_reply_falls_back_to_rules(client, headers, monkeypatch, answer) -> None:
+    candidate = await andi(client, headers)
+
+    async def reply(system, user, **options):
+        return answer
+
+    monkeypatch.setattr(ai.settings, "openai_api_key", SecretStr("test-key"))
+    monkeypatch.setattr(ai, "_complete", reply)
+    path = f"{API}/candidates/{candidate['id']}/match"
+    matches = (await client.post(path, headers=headers)).json()["matches"]
+    assert [m["score"] for m in matches] == [m["score"] for m in candidate["matches"]]

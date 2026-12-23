@@ -79,10 +79,6 @@ export function LoginPage() {
         </Button>
       </form>
 
-      <p className="text-sm text-muted-foreground">
-        Belum punya workspace? <AuthLink href="/signup">Daftarkan perusahaan</AuthLink>
-      </p>
-
       {showDemoAccounts && (
         <DemoAccountPicker
           email={email}

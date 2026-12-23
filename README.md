@@ -33,11 +33,12 @@ If port 5432 is taken, change `POSTGRES_PORT` and the port in `APP_DATABASE_URL`
 | `just gen` | After an API change: dump `openapi.json` and regenerate the web client |
 | `just migrate` / `just revision "<message>"` | Apply migrations / autogenerate one |
 | `just seed` | Demo company into an empty database (refused in production) |
+| `just admin` | Default admin from `APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` (once) |
 | `docker compose --profile full up --build` | The whole stack from the production images |
 
 ## Behaviour worth knowing
 
-- **Scoring is deterministic** (`modules/candidates/rules.py`). `APP_OPENAI_API_KEY` is optional and only rewrites the explanation text; it never changes a score.
+- **Screening and lead scores are deterministic** (`modules/candidates/rules.py`). With the optional `APP_OPENAI_API_KEY`, OpenAI scores assessor fit (availability and capacity stay rule-based) and rewrites the screening explanation. Without a key, or if a call fails, the rules answer.
 - **Delivery is simulated.** No WhatsApp or email message leaves the app (`modules/messaging/provider.py`). A real provider needs an outbox, idempotency keys, consent controls and delivery receipts first.
 - **Demo tools** (reset data, simulated candidate replies) are on unless `APP_DEMO_MODE=false`, and always off when `APP_ENV=production`.
 
@@ -53,7 +54,7 @@ Deploy two containers and one Postgres; any platform that runs Docker images wor
 
 | Service | Image | Needs |
 |---|---|---|
-| API | `apps/api/Dockerfile` | `APP_ENV=production`, `APP_DATABASE_URL`, `APP_BASE_URL` (the public web URL, used in email links), and optionally `APP_MAIL_PROVIDER=resend` + `APP_RESEND_API_KEY` + `APP_MAIL_FROM` |
+| API | `apps/api/Dockerfile` | `APP_ENV=production`, `APP_DATABASE_URL`, `APP_BASE_URL` (the public web URL, used in email links), and optionally `APP_OPENAI_API_KEY`, `APP_ADMIN_EMAIL` + `APP_ADMIN_PASSWORD`, `APP_MAIL_PROVIDER=resend` + `APP_RESEND_API_KEY` + `APP_MAIL_FROM` |
 | Web | `apps/web/Dockerfile` | build arg `API_ORIGIN`: the API's address as the web server sees it (an internal URL is fine). It is baked into the build, so each backend needs its own build |
 | Postgres | managed or self-hosted | backups |
 

@@ -65,6 +65,12 @@ def console_mail(monkeypatch: pytest.MonkeyPatch) -> None:
     reset_outbox()
 
 
+@pytest.fixture(autouse=True)
+def no_llm(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A developer .env with APP_OPENAI_API_KEY must never make tests call OpenAI.
+    monkeypatch.setattr(settings, "openai_api_key", None)
+
+
 @pytest.fixture(scope="session")
 def migrated() -> Iterator[None]:
     """``alembic upgrade head`` once per run."""
