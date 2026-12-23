@@ -17,15 +17,18 @@ from app.modules.candidates.schemas import (
     AssessorDetailOut,
     AssessorStatisticsOut,
     AssignedCandidateOut,
+    CandidateFromCvOut,
     CandidateIn,
     CandidateOut,
     LeadRecordOut,
     MatchOut,
 )
+from app.modules.cvs import profile as cv_profile
 from app.modules.cvs import service as cvs
 from app.modules.prompts.service import instructions_for
 
 NOT_FOUND = "Kandidat tidak ditemukan"
+DUPLICATE_EMAIL = "Kandidat dengan email ini sudah ada"
 
 
 async def get_candidate(db: AsyncSession, candidate_id: uuid.UUID, *, lock: bool = False):
@@ -125,12 +128,37 @@ async def process(db: AsyncSession, candidate: Candidate) -> None:
 async def create_candidate(db: AsyncSession, payload: CandidateIn) -> CandidateOut:
     taken = await db.scalar(select(Candidate.id).where(Candidate.email == payload.email))
     if taken:
-        raise HTTPException(409, "Kandidat dengan email ini sudah ada")
+        raise HTTPException(409, DUPLICATE_EMAIL)
     candidate = Candidate(**payload.model_dump(), intelligence={})
     db.add(candidate)
     await db.flush()
     await process(db, candidate)
     return await candidate_out(db, candidate)
+
+
+async def create_candidate_from_cv(
+    db: AsyncSession, user: User, filename: str, data: bytes
+) -> CandidateFromCvOut:
+    """Create, store the CV, then screen and match in one step."""
+    _, text = await cvs.extract_upload(filename, data)
+    fields, engine = await cvs.candidate_profile(filename, text)
+    fields["email"] = await _candidate_email(db, fields["email"])
+    created = await create_candidate(db, CandidateIn(**fields))
+    stored = await attach_candidate_cv(db, user, created.id, filename, data)
+    return CandidateFromCvOut(candidate=stored, extraction_engine=engine)
+
+
+async def _candidate_email(db: AsyncSession, email: str) -> str:
+    if email:
+        taken = await db.scalar(select(Candidate.id).where(Candidate.email == email))
+        if taken:
+            raise HTTPException(409, DUPLICATE_EMAIL)
+        return email
+    while True:
+        generated = cv_profile.placeholder_email(uuid.uuid7().hex)
+        taken = await db.scalar(select(Candidate.id).where(Candidate.email == generated))
+        if not taken:
+            return generated
 
 
 async def screen_candidate(db: AsyncSession, candidate_id: uuid.UUID) -> CandidateOut:

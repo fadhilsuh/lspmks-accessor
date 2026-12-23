@@ -116,6 +116,13 @@ class CandidateListOut(BaseModel):
     items: list[CandidateOut]
 
 
+class CandidateFromCvOut(BaseModel):
+    """A candidate created from a CV file, plus the engine that read the profile."""
+
+    candidate: CandidateOut
+    extraction_engine: str
+
+
 class MatchSummaryOut(BaseModel):
     assessor_id: uuid.UUID
     score: int

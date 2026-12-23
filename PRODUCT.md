@@ -26,4 +26,4 @@ Formal "Anda", short and explanatory. "Persetujuan manusia menjaga Anda tetap me
 
 ## Out of scope
 
-Real WhatsApp or email delivery, payments, and candidate self-service. CV files (PDF, DOCX, TXT) can be uploaded; pasted CV text remains available.
+Real WhatsApp or email delivery, payments, and candidate self-service. CV files (PDF, DOCX, TXT) can be uploaded; pasted CV text and the manual create forms remain available. A candidate or assessor can be created from a CV file in one step.

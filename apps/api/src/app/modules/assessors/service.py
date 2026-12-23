@@ -11,12 +11,16 @@ from app.modules.activity.service import log
 from app.modules.assessors import rules
 from app.modules.assessors.models import Assessor, ImportBatch
 from app.modules.assessors.schemas import (
+    AssessorFromCvOut,
     AssessorImportOut,
     AssessorIn,
+    AssessorOut,
     ImportErrorOut,
     ImportResultOut,
     ImportValidationOut,
 )
+from app.modules.cvs import profile as cv_profile
+from app.modules.cvs import service as cvs
 
 NOT_FOUND = "Asesor tidak ditemukan"
 IMPORT_NOT_FOUND = "Berkas impor tidak ditemukan"
@@ -44,6 +48,43 @@ async def create_assessor(db: AsyncSession, user: User, payload: AssessorIn) -> 
     log(db, "assessor_created", user=user, details={"assessor": assessor.name})
     await db.flush()
     return assessor
+
+
+async def create_assessor_from_cv(
+    db: AsyncSession, user: User, filename: str, data: bytes
+) -> AssessorFromCvOut:
+    """Create the assessor and store the CV in one step."""
+    _, text = await cvs.extract_upload(filename, data)
+    fields, engine = await cvs.assessor_profile(filename, text)
+    fields["email"] = await _assessor_email(db, fields["email"])
+    assessor = await create_assessor(db, user, AssessorIn(**fields))
+    stored = await cvs.save_file(
+        db,
+        user,
+        owner_kind="assessor",
+        owner_id=assessor.id,
+        filename=filename,
+        data=data,
+    )
+    log(db, "cv_uploaded", user=user, details={"assessor_id": str(assessor.id)})
+    return AssessorFromCvOut(
+        assessor=AssessorOut.model_validate(assessor),
+        cv=await cvs.file_out(db, stored),
+        extraction_engine=engine,
+    )
+
+
+async def _assessor_email(db: AsyncSession, email: str) -> str:
+    if email:
+        taken = await db.scalar(select(Assessor.id).where(Assessor.email == email))
+        if taken:
+            raise HTTPException(409, DUPLICATE_EMAIL)
+        return email
+    while True:
+        generated = cv_profile.placeholder_email(uuid.uuid7().hex)
+        taken = await db.scalar(select(Assessor.id).where(Assessor.email == generated))
+        if not taken:
+            return generated
 
 
 async def update_assessor(

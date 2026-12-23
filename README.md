@@ -39,7 +39,7 @@ If port 5432 is taken, change `POSTGRES_PORT` and the port in `APP_DATABASE_URL`
 ## Behaviour worth knowing
 
 - **Screening and lead scores are deterministic** (`modules/candidates/rules.py`). With the optional `APP_OPENAI_API_KEY`, OpenAI scores assessor fit (availability and capacity stay rule-based), rewrites the screening explanation, and compares assessor and candidate CVs. Without a key, or if a call fails, the rules answer. Owners and admins can edit the prompt instructions in Settings; the output shape is always validated.
-- **CV files** (PDF, DOCX, TXT, max 5 MB) can be uploaded for assessors and candidates. Text is extracted and stored with the file. Next proxies cap request bodies at 10 MB.
+- **CV files** (PDF, DOCX, TXT, max 5 MB) can be uploaded for assessors and candidates. Text is extracted and stored with the file. A candidate or assessor can also be created from a CV alone: profile fields are read with OpenAI when `APP_OPENAI_API_KEY` is set, otherwise with a deterministic parser, and a new candidate is screened and matched automatically. Next proxies cap request bodies at 10 MB.
 - **Delivery is simulated.** No WhatsApp or email message leaves the app (`modules/messaging/provider.py`). A real provider needs an outbox, idempotency keys, consent controls and delivery receipts first.
 - **Demo tools** (reset data, simulated candidate replies) are on unless `APP_DEMO_MODE=false`, and always off when `APP_ENV=production`.
 

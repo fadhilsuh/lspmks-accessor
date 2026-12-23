@@ -24,11 +24,13 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AssessorFromCvOut,
   AssessorImportOut,
   AssessorIn,
   AssessorListOut,
   AssessorOut,
   BodyCreateAssessorCv,
+  BodyCreateAssessorFromCv,
   BodyCreateAssessorImport,
   CvFileOut,
   ErrorOut,
@@ -246,6 +248,81 @@ export const useCreateAssessor = <TError = ErrorType<ErrorOut>,
         TContext
       > => {
       return useMutation(getCreateAssessorMutationOptions(options), queryClient);
+    }
+    export const getCreateAssessorFromCvUrl = () => {
+
+
+
+
+  return `/api/v1/assessors/from-cv`
+}
+
+/**
+ * @summary Create Assessor From Cv
+ */
+export const createAssessorFromCv = async (bodyCreateAssessorFromCv: BodyCreateAssessorFromCv, options?: Parameters<typeof api>[1]): Promise<AssessorFromCvOut> => {
+    const formData = new FormData();
+formData.append(`file`, bodyCreateAssessorFromCv.file);
+
+  return api<AssessorFromCvOut>(getCreateAssessorFromCvUrl(),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getCreateAssessorFromCvMutationKey = () => ['createAssessorFromCv'] as const;
+
+export const getCreateAssessorFromCvMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAssessorFromCv>>, TError,CreateAssessorFromCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAssessorFromCv>>, TError,CreateAssessorFromCvMutationVariables, TContext> => {
+
+const mutationKey = getCreateAssessorFromCvMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAssessorFromCv>>, CreateAssessorFromCvMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAssessorFromCv(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAssessorFromCvMutationResult = NonNullable<Awaited<ReturnType<typeof createAssessorFromCv>>>
+    export type CreateAssessorFromCvMutationBody = BodyCreateAssessorFromCv
+    export type CreateAssessorFromCvMutationError = ErrorType<ErrorOut>
+    export type CreateAssessorFromCvMutationVariables = {data: BodyCreateAssessorFromCv}
+
+    /**
+ * @summary Create Assessor From Cv
+ */
+export const useCreateAssessorFromCv = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAssessorFromCv>>, TError,CreateAssessorFromCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAssessorFromCv>>,
+        TError,
+        CreateAssessorFromCvMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAssessorFromCvMutationOptions(options), queryClient);
     }
     export const getGetAssessorTemplateUrl = () => {
 

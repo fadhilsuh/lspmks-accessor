@@ -9,6 +9,7 @@ from app.core.identity import User
 from app.modules.activity.service import log
 from app.modules.assessors import rules, service
 from app.modules.assessors.schemas import (
+    AssessorFromCvOut,
     AssessorImportOut,
     AssessorIn,
     AssessorListOut,
@@ -36,6 +37,14 @@ async def list_assessors(db: DB, _: CertificationUser) -> AssessorListOut:
 @router.post("/assessors", status_code=201)
 async def create_assessor(db: DB, user: CertificationUser, payload: AssessorIn) -> AssessorOut:
     return AssessorOut.model_validate(await service.create_assessor(db, user, payload))
+
+
+@router.post("/assessors/from-cv", status_code=201)
+async def create_assessor_from_cv(
+    db: DB, user: CertificationUser, file: Annotated[UploadFile, File()]
+) -> AssessorFromCvOut:
+    data = await file.read(cv_rules.MAX_BYTES + 1)
+    return await service.create_assessor_from_cv(db, user, file.filename or "cv.txt", data)
 
 
 @router.get("/assessor-template", response_class=Response)

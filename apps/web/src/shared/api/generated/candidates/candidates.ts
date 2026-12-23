@@ -27,6 +27,8 @@ import type {
   AssessorDetailOut,
   AssignmentIn,
   BodyCreateCandidateCv,
+  BodyCreateCandidateFromCv,
+  CandidateFromCvOut,
   CandidateIn,
   CandidateListOut,
   CandidateOut,
@@ -347,6 +349,81 @@ export const useCreateCandidate = <TError = ErrorType<ErrorOut>,
         TContext
       > => {
       return useMutation(getCreateCandidateMutationOptions(options), queryClient);
+    }
+    export const getCreateCandidateFromCvUrl = () => {
+
+
+
+
+  return `/api/v1/candidates/from-cv`
+}
+
+/**
+ * @summary Create Candidate From Cv
+ */
+export const createCandidateFromCv = async (bodyCreateCandidateFromCv: BodyCreateCandidateFromCv, options?: Parameters<typeof api>[1]): Promise<CandidateFromCvOut> => {
+    const formData = new FormData();
+formData.append(`file`, bodyCreateCandidateFromCv.file);
+
+  return api<CandidateFromCvOut>(getCreateCandidateFromCvUrl(),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getCreateCandidateFromCvMutationKey = () => ['createCandidateFromCv'] as const;
+
+export const getCreateCandidateFromCvMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCandidateFromCv>>, TError,CreateCandidateFromCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCandidateFromCv>>, TError,CreateCandidateFromCvMutationVariables, TContext> => {
+
+const mutationKey = getCreateCandidateFromCvMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCandidateFromCv>>, CreateCandidateFromCvMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createCandidateFromCv(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCandidateFromCvMutationResult = NonNullable<Awaited<ReturnType<typeof createCandidateFromCv>>>
+    export type CreateCandidateFromCvMutationBody = BodyCreateCandidateFromCv
+    export type CreateCandidateFromCvMutationError = ErrorType<ErrorOut>
+    export type CreateCandidateFromCvMutationVariables = {data: BodyCreateCandidateFromCv}
+
+    /**
+ * @summary Create Candidate From Cv
+ */
+export const useCreateCandidateFromCv = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCandidateFromCv>>, TError,CreateCandidateFromCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createCandidateFromCv>>,
+        TError,
+        CreateCandidateFromCvMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateCandidateFromCvMutationOptions(options), queryClient);
     }
     export const getGetCandidateUrl = (candidateId: string,) => {
 
