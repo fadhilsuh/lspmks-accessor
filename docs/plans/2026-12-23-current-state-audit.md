@@ -1,15 +1,17 @@
 # Current-state audit
 
 - Date: 2026-12-23
-- Scope: LSP MKS Certification Intelligence on `main` (`6e271f1`)
-- Method: `just setup`, `just check`, then a live walk of the five core flows with the demo accounts. No product code was changed.
+- Scope: LSP MKS Certification Intelligence on `main` (`45ee47a`), after PR #4 hid the marketing menu items
+- Method: `just setup`, `just check`, then a live walk of the five core flows with the demo accounts. The first walk ran on `6e271f1`. After PR #4 landed, marketing, owner and certification navigation were re-checked on the updated app. No product code was changed.
 - Screenshots: [`2026-12-23-audit/`](2026-12-23-audit/)
 
 ## Overall state
 
-The product is a working prototype. All five core flows can be completed with the demo accounts, delivery stays simulated, and the CI gate is green. A client demo is possible today if the presenter stays on the happy path and does not open inbox replies or campaigns after a lead has already engaged.
+The product is a working prototype. Screening, matching, lead handoff and assessor import can be finished from the UI. Delivery stays simulated, and the CI gate is green.
 
-What is not ready: human-approval is inconsistent, campaign sending can rewind a lead, role-blocked pages look broken, and several day-to-day edits (candidate profile, assign an alternative assessor, unassign) are missing. Signup is still open even though the login page no longer links to it.
+A client demo of marketing work is blocked on current `main`. PR #4 removed **Lead**, **Kotak masuk** and **Kampanye** from every role's menu, including owner and admin. The pages still work if someone types `/leads`, `/inbox` or `/campaigns`. Marketing now lands on a dashboard with no path to the board.
+
+What else is not ready: human-approval is inconsistent, campaign sending can rewind a lead, role-blocked pages look broken, and several day-to-day edits (candidate profile, assign an alternative assessor, unassign) are missing. Signup is still open even though the login page no longer links to it.
 
 ## Gate: setup and `just check`
 
@@ -36,8 +38,15 @@ Password for every demo account: `Demo@123!`. The login page lists Owner, Admin,
 |---|---|---|---|---|
 | Dashboard, activity, members (read), settings | yes | yes | yes | yes |
 | Candidates, assessors, matching | yes | API 403 | yes | yes |
-| Leads, inbox, campaigns | API 403 | yes | yes | yes |
+| Leads, inbox, campaigns (API) | API 403 | yes | yes | yes |
+| Leads, inbox, campaigns (menu) | hidden | hidden | hidden | hidden |
 | Invite / change members, audit log, demo reset | no | no | yes | yes |
+
+Current marketing sidebar: Dasbor, Aktivitas, Anggota, Pengaturan. [H1-marketing-dashboard-after-nav-hide.png](2026-12-23-audit/H1-marketing-dashboard-after-nav-hide.png)
+
+Current owner sidebar: Dasbor, Kandidat, Asesor, Pencocokan AI, Aktivitas, Anggota, Pengaturan. No Lead, Inbox or Campaigns. [H5-owner-dashboard-after-nav-hide.png](2026-12-23-audit/H5-owner-dashboard-after-nav-hide.png)
+
+Direct URL still works for marketing: `/leads` loads the board, `/inbox` loads conversations, `/campaigns` loads the builder. [H2-marketing-leads-direct.png](2026-12-23-audit/H2-marketing-leads-direct.png)
 
 API role checks hold: marketing `GET /candidates` returned 403 `Anda tidak memiliki izin untuk aksi ini`; certification `GET /leads` returned the same. The web pages for those URLs still render the shell and action buttons, then a red "Gagal memuat data" panel. See [forbidden-marketing-candidates.png](2026-12-23-audit/forbidden-marketing-candidates.png).
 
@@ -49,8 +58,8 @@ Status key: **works** = a relevant role can finish the flow; **partly works** = 
 |---|---|---|---|
 | 1 | Screen a candidate and explain the result | **Works** | certification, owner, admin |
 | 2 | Recommend assessors and assign within capacity | **Partly works** | certification, owner, admin |
-| 3 | Score the lead and hand it to marketing | **Works** | certification creates/hands off; marketing works the board |
-| 4 | Review a message, approve it, track the reply | **Partly works** | marketing, owner, admin |
+| 3 | Score the lead and hand it to marketing | **Partly works** | certification creates/hands off; marketing can open `/leads` only by URL |
+| 4 | Review a message, approve it, track the reply | **Partly works** | marketing, owner, admin, only by typing `/leads`, `/inbox` or `/campaigns` |
 | 5 | Import the assessor database from Excel or CSV | **Works** | certification, owner, admin |
 
 ### 1. Screen a candidate and explain the result — works
@@ -83,17 +92,19 @@ Why partly:
 - There is no unassign.
 - Matching can only assign the top match.
 
-### 3. Score the lead and hand it to marketing — works
+### 3. Score the lead and hand it to marketing — partly works
 
 Evidence:
 
 - Eligible candidate page showed lead score, breakdown and three programs.
 - "Buat lead marketing" offered "Buat lead saja" and "Buat & teruskan ke marketing". Creating then "Teruskan ke marketing" toasted "Lead diteruskan ke marketing".
-- Marketing `/leads` is a seven-stage board. The new lead appeared under "Diteruskan ke marketing". [D5-marketing-leads-board.png](2026-12-23-audit/D5-marketing-leads-board.png)
+- On the first walk, marketing `/leads` was a seven-stage board and the new lead appeared under "Diteruskan ke marketing". [D5-marketing-leads-board.png](2026-12-23-audit/D5-marketing-leads-board.png)
+- After PR #4, the same board still loads at `/leads`, but no role has a menu item for it. [H2-marketing-leads-direct.png](2026-12-23-audit/H2-marketing-leads-direct.png)
 - The lead sheet shows contact details and a summary, never CV text. That matches `DESIGN.md`.
 - Ineligible candidates cannot get a lead (button disabled; API returns 409).
+- The candidate lead panel can still create and hand off a lead. The old "Hubungi kandidat" link to `/leads` is gone.
 
-Gaps: "Penanggung jawab" is free text, not a member picker. A newly handed-off lead has no owner until someone types one. Certification cannot open `/leads` (by role), so they cannot see whether marketing picked the lead up except through activity.
+Why partly: certification can score and hand off, and marketing can work a lead if they know the URL. A marketing user who signs in cannot reach the board from the menu. "Penanggung jawab" is free text, not a member picker. A newly handed-off lead has no owner until someone types one.
 
 ### 4. Review a message, approve it, track the reply — partly works
 
@@ -106,6 +117,7 @@ Evidence:
 
 Why partly:
 
+- After PR #4, inbox and campaigns have no menu entry for any role. The pages still work by URL.
 - Inbox "Kirim balasan" sends at once. There is no review step. Settings copy says "Setiap pengiriman memerlukan tinjauan dan persetujuan manusia." `DESIGN.md` says never send without showing the exact text first. The inbox composer does show the draft in the textarea, but it does not use the two-step review used on the lead sheet. The API comment on `send_reply` treats the Send click as the approval.
 - Campaign audience is every lead whose status is not `not_interested` or `converted`. A high-potential CRMP Banking preview included Putri Wulandari and Dimas Saputra, who were already in play, plus a lead that had just replied. [E6-campaign-audience-preview.png](2026-12-23-audit/E6-campaign-audience-preview.png)
 - `approve_action` always sets the lead to `contacted`. Inbox replies restore `interested` / `converted` / `not_interested` afterwards; campaign send does not. After the campaign, Dimas Saputra moved from "Berminat" to "Sudah dihubungi". [E6-inbox-after-campaign.png](2026-12-23-audit/E6-inbox-after-campaign.png)
@@ -126,6 +138,7 @@ Gaps: one invalid row blocks the whole file (tested and intended in `test_invali
 
 - Owner and admin: members list, invite dialog, role menu, settings, audit log, demo reset control. Reset was not clicked.
 - `/activity` loads for certification and marketing.
+- PR #4 (`feat(web): remove the marketing items from the menu`) landed on `main` during this audit. It removed Lead, Inbox and Campaigns from the nav, the dashboard follow-up card, and the candidate "Hubungi kandidat" button. The PR said the pages still open by URL and that the change was not viewed in a browser. This audit re-checked that in the browser.
 - `/signup` is live ("Daftarkan perusahaan"). `POST /api/v1/auth/signup` returned 200 and created a new tenant. Login no longer links to signup (PR #2), but the page and endpoint remain. [G-signup-page.png](2026-12-23-audit/G-signup-page.png)
 - Mobile (390×844): bottom tabs for the certification role; the candidates table scrolls sideways and cuts the certification column. [M2-mobile-candidates-list-viewport.png](2026-12-23-audit/M2-mobile-candidates-list-viewport.png)
 - Unknown routes show Next's English 404. A missing candidate id shows "Kandidat tidak ditemukan".
@@ -138,6 +151,7 @@ Effort: **S** = a small focused change, **M** = a few related files across API a
 
 | Item | Why it matters | Effort |
 |---|---|---|
+| Restore Lead, Inbox and Campaigns in the menu, or replace them with another entry point | PR #4 hid those items for every role. Marketing now has no UI path to the board, inbox or campaigns. Flows 3 and 4 cannot be demoed without typing URLs. | S |
 | Inbox reply skips the review step | Breaks the product promise on the screen marketing uses after a candidate answers. | S |
 | Campaign send rewinds engaged leads to `contacted` | A lead marked "Berminat" moved back to "Sudah dihubungi" after a campaign. Demo data looks corrupted. | S |
 | Campaign audience includes leads already in conversation | Cold intro copy goes to people who already replied. | S |
@@ -182,11 +196,12 @@ Goal: make the five flows demo-safe and consistent, then close the holes a pilot
 
 ### Phase 1 — demo hardening
 
-1. Inbox reply uses the same review-then-approve step as the lead sheet.
-2. Campaign audience defaults to leads that have not already been contacted, or at least excludes `interested` / `converted` / `not_interested` and anyone with a reply. Campaign send must not rewind those statuses.
-3. Confirm assignment on the candidate page; refresh match capacity after assign; allow assigning an alternative.
-4. Role-blocked routes show a clear "Anda tidak memiliki izin" page and hide create/import actions.
-5. Hide `/signup` unless a flag enables it.
+1. Put Lead, Inbox and Campaigns back in the menu for marketing, owner and admin, unless the hide is a deliberate product decision. If it is deliberate, add another visible path before any client session.
+2. Inbox reply uses the same review-then-approve step as the lead sheet.
+3. Campaign audience defaults to leads that have not already been contacted, or at least excludes `interested` / `converted` / `not_interested` and anyone with a reply. Campaign send must not rewind those statuses.
+4. Confirm assignment on the candidate page; refresh match capacity after assign; allow assigning an alternative.
+5. Role-blocked routes show a clear "Anda tidak memiliki izin" page and hide create/import actions.
+6. Hide `/signup` unless a flag enables it.
 
 Exit: a presenter can run all five flows, including an inbox reply and a campaign, without the UI contradicting itself.
 
