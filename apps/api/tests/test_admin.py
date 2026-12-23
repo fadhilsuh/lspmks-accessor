@@ -25,3 +25,11 @@ async def test_default_admin_is_created_once_and_can_sign_in(client, db, monkeyp
     response = await client.post("/api/v1/auth/login", json=login)
     assert response.status_code == 200, response.text
     assert response.json()["user"]["role"] == "owner"
+
+
+@pytest.mark.parametrize("password", ["short", "tanpaangka"])
+async def test_a_rejected_password_is_reported_without_raising(db, monkeypatch, password) -> None:
+    monkeypatch.setattr(settings, "admin_email", "boss@example.com")
+    monkeypatch.setattr(settings, "admin_password", SecretStr(password))
+    message = await admin.run()
+    assert message.startswith("No default admin") and password not in message
