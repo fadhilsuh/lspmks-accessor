@@ -41,7 +41,6 @@ export function DashboardPage() {
 function Overview({ data }: { data: DashboardOut }) {
   const role = useGetMe().data?.user.role;
   const certification = role !== "marketing";
-  const marketing = role !== "certification";
   const { metrics, insights, recent } = data;
   const rate = metrics.screened ? Math.round((metrics.eligible / metrics.screened) * 100) : 0;
   const cards = [
@@ -71,12 +70,6 @@ function Overview({ data }: { data: DashboardOut }) {
       href: "/matching",
       show: certification,
     },
-    {
-      title: `${insights.ready_for_follow_up} lead siap ditindaklanjuti`,
-      body: "Percakapan yang personal mengubah potensi menjadi kemajuan.",
-      href: "/leads",
-      show: marketing,
-    },
   ].filter((item) => item.show);
 
   return (
@@ -86,7 +79,7 @@ function Overview({ data }: { data: DashboardOut }) {
           <Stat key={card.label} {...card} />
         ))}
       </div>
-      <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
+      <div className={next.length ? "grid gap-4 lg:grid-cols-[3fr_2fr]" : "grid gap-4"}>
         <Panel title="Alur kerja AI" description="Dari profil menjadi percakapan yang berarti">
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
             {stages.map(([label, count], index) => (
@@ -101,18 +94,20 @@ function Overview({ data }: { data: DashboardOut }) {
             Persetujuan manusia menjaga Anda tetap memegang kendali.
           </p>
         </Panel>
-        <Panel title="Wawasan AI" description="Peluang berikutnya">
-          <ul className="flex flex-col gap-2">
-            {next.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="block rounded-lg border p-3 hover:bg-muted">
-                  <p className="font-medium">{item.title}</p>
-                  <p className="text-xs text-muted-foreground">{item.body}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Panel>
+        {next.length > 0 && (
+          <Panel title="Wawasan AI" description="Peluang berikutnya">
+            <ul className="flex flex-col gap-2">
+              {next.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="block rounded-lg border p-3 hover:bg-muted">
+                    <p className="font-medium">{item.title}</p>
+                    <p className="text-xs text-muted-foreground">{item.body}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
       </div>
       <Panel title="Keputusan AI terbaru" description="Rekomendasi yang transparan">
         <Table columns={["Kandidat", "Sertifikasi", "Kelayakan", "Asesor cocok", "Potensi lead"]}>
