@@ -7,6 +7,7 @@ export const activityLabels: Record<ActivityAction, string> = {
   assessor_matched: "Asesor direkomendasikan",
   no_assessor_capacity: "Tidak ada asesor dengan kapasitas",
   assessor_assigned: "Asesor ditugaskan",
+  assessor_created: "Asesor ditambahkan",
   assessor_updated: "Data asesor diperbarui",
   assessors_imported: "Database asesor diimpor",
   cv_uploaded: "CV diunggah",

@@ -15,6 +15,7 @@ export const ActivityAction = {
   assessor_matched: 'assessor_matched',
   no_assessor_capacity: 'no_assessor_capacity',
   assessor_assigned: 'assessor_assigned',
+  assessor_created: 'assessor_created',
   assessor_updated: 'assessor_updated',
   assessors_imported: 'assessors_imported',
   cv_uploaded: 'cv_uploaded',

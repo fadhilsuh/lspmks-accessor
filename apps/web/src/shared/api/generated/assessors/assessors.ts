@@ -160,7 +160,94 @@ export function useListAssessors<TData = Awaited<ReturnType<typeof listAssessors
 
 
 
-export const getGetAssessorTemplateUrl = () => {
+export const getCreateAssessorUrl = () => {
+
+
+
+
+  return `/api/v1/assessors`
+}
+
+/**
+ * @summary Create Assessor
+ */
+export const createAssessor = async (assessorIn: AssessorIn, options?: Parameters<typeof api>[1]): Promise<AssessorOut> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return api<AssessorOut>(getCreateAssessorUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(assessorIn)
+  }
+);}
+
+
+
+
+
+export const getCreateAssessorMutationKey = () => ['createAssessor'] as const;
+
+export const getCreateAssessorMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAssessor>>, TError,CreateAssessorMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAssessor>>, TError,CreateAssessorMutationVariables, TContext> => {
+
+const mutationKey = getCreateAssessorMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAssessor>>, CreateAssessorMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAssessor(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAssessorMutationResult = NonNullable<Awaited<ReturnType<typeof createAssessor>>>
+    export type CreateAssessorMutationBody = AssessorIn
+    export type CreateAssessorMutationError = ErrorType<ErrorOut>
+    export type CreateAssessorMutationVariables = {data: AssessorIn}
+
+    /**
+ * @summary Create Assessor
+ */
+export const useCreateAssessor = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAssessor>>, TError,CreateAssessorMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAssessor>>,
+        TError,
+        CreateAssessorMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAssessorMutationOptions(options), queryClient);
+    }
+    export const getGetAssessorTemplateUrl = () => {
 
 
 

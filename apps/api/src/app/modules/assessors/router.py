@@ -33,6 +33,11 @@ async def list_assessors(db: DB, _: CertificationUser) -> AssessorListOut:
     return AssessorListOut(items=[AssessorOut.model_validate(a) for a in found])
 
 
+@router.post("/assessors", status_code=201)
+async def create_assessor(db: DB, user: CertificationUser, payload: AssessorIn) -> AssessorOut:
+    return AssessorOut.model_validate(await service.create_assessor(db, user, payload))
+
+
 @router.get("/assessor-template", response_class=Response)
 async def get_assessor_template(_: CertificationUser) -> Response:
     return Response(

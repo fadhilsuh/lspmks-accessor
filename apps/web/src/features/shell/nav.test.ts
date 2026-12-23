@@ -19,5 +19,7 @@ describe("navFor", () => {
     expect(hrefs("certification")).toContain("/matching");
     expect(hrefs("marketing")).not.toContain("/matching");
     expect(hrefs("marketing")).not.toContain("/candidates");
+    expect(hrefs("marketing")).not.toContain("/assessors");
+    expect(hrefs("certification")).toContain("/assessors");
   });
 });
