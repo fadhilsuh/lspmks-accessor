@@ -13,11 +13,13 @@ from app.modules.assessors.router import router as assessors_router
 from app.modules.audit.router import router as audit_router
 from app.modules.auth.router import router as auth_router
 from app.modules.candidates.router import router as candidates_router
+from app.modules.cvs.router import router as cvs_router
 from app.modules.dashboard.router import router as dashboard_router
 from app.modules.demo.router import router as demo_router
 from app.modules.leads.router import router as leads_router
 from app.modules.members.router import router as members_router
 from app.modules.messaging.router import router as messaging_router
+from app.modules.prompts.router import router as prompts_router
 
 # Without this, app INFO logs (mail results) never reach the container log.
 logging.basicConfig(level=logging.INFO)
@@ -57,11 +59,13 @@ ROUTERS = (
     audit_router,
     auth_router,
     candidates_router,
+    cvs_router,
     dashboard_router,
     demo_router,
     leads_router,
     members_router,
     messaging_router,
+    prompts_router,
 )
 for router in ROUTERS:
     app.include_router(router, prefix="/api/v1", responses={"4XX": {"model": ErrorOut}})

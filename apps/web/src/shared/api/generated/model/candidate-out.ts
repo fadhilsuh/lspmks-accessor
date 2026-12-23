@@ -6,6 +6,7 @@
  */
 import type { AssessorOut } from './assessor-out';
 import type { Certification } from './certification';
+import type { CvFileOut } from './cv-file-out';
 import type { LeadRecordOut } from './lead-record-out';
 import type { LeadScoreOut } from './lead-score-out';
 import type { MatchOut } from './match-out';
@@ -25,6 +26,7 @@ export interface CandidateOut {
   certification_selected: Certification;
   previous_training: boolean;
   cv_text: string;
+  cv_file: CvFileOut | null;
   screening_status: ScreeningStatus;
   screening_score: number;
   screening: ScreeningOut | null;

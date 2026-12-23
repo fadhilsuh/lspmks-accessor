@@ -26,9 +26,13 @@ import type {
 import type {
   AssessorDetailOut,
   AssignmentIn,
+  BodyCreateCandidateCv,
   CandidateIn,
   CandidateListOut,
   CandidateOut,
+  CvComparisonIn,
+  CvComparisonOut,
+  CvFileOut,
   ErrorOut,
   ListMatchingParams,
   MatchingListOut
@@ -785,3 +789,440 @@ export function useListMatching<TData = Awaited<ReturnType<typeof listMatching>>
 
 
 
+export const getCreateCandidateCvUrl = (candidateId: string,) => {
+
+
+
+
+  return `/api/v1/candidates/${candidateId}/cv`
+}
+
+/**
+ * @summary Create Candidate Cv
+ */
+export const createCandidateCv = async (candidateId: string,
+    bodyCreateCandidateCv: BodyCreateCandidateCv, options?: Parameters<typeof api>[1]): Promise<CandidateOut> => {
+    const formData = new FormData();
+formData.append(`file`, bodyCreateCandidateCv.file);
+
+  return api<CandidateOut>(getCreateCandidateCvUrl(candidateId),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getCreateCandidateCvMutationKey = () => ['createCandidateCv'] as const;
+
+export const getCreateCandidateCvMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCandidateCv>>, TError,CreateCandidateCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCandidateCv>>, TError,CreateCandidateCvMutationVariables, TContext> => {
+
+const mutationKey = getCreateCandidateCvMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCandidateCv>>, CreateCandidateCvMutationVariables> = (props) => {
+          const {candidateId,data} = props ?? {};
+
+          return  createCandidateCv(candidateId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCandidateCvMutationResult = NonNullable<Awaited<ReturnType<typeof createCandidateCv>>>
+    export type CreateCandidateCvMutationBody = BodyCreateCandidateCv
+    export type CreateCandidateCvMutationError = ErrorType<ErrorOut>
+    export type CreateCandidateCvMutationVariables = {candidateId: string;data: BodyCreateCandidateCv}
+
+    /**
+ * @summary Create Candidate Cv
+ */
+export const useCreateCandidateCv = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCandidateCv>>, TError,CreateCandidateCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createCandidateCv>>,
+        TError,
+        CreateCandidateCvMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateCandidateCvMutationOptions(options), queryClient);
+    }
+    export const getGetCandidateCvUrl = (candidateId: string,) => {
+
+
+
+
+  return `/api/v1/candidates/${candidateId}/cv`
+}
+
+/**
+ * @summary Get Candidate Cv
+ */
+export const getCandidateCv = async (candidateId: string, options?: Parameters<typeof api>[1]): Promise<CvFileOut> => {
+
+  return api<CvFileOut>(getGetCandidateCvUrl(candidateId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCandidateCvQueryKey = (candidateId: string,) => {
+    return [
+    `/api/v1/candidates/${candidateId}/cv`
+    ] as const;
+    }
+
+
+export const getGetCandidateCvQueryOptions = <TData = Awaited<ReturnType<typeof getCandidateCv>>, TError = ErrorType<ErrorOut>>(candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCv>>, TError, TData>>, request?: SecondParameter<typeof api>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCandidateCvQueryKey(candidateId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCandidateCv>>> = ({ signal }) => getCandidateCv(candidateId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: candidateId !== null && candidateId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCandidateCv>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCandidateCvQueryResult = NonNullable<Awaited<ReturnType<typeof getCandidateCv>>>
+export type GetCandidateCvQueryError = ErrorType<ErrorOut>
+
+
+export function useGetCandidateCv<TData = Awaited<ReturnType<typeof getCandidateCv>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCv>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCandidateCv>>,
+          TError,
+          Awaited<ReturnType<typeof getCandidateCv>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCandidateCv<TData = Awaited<ReturnType<typeof getCandidateCv>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCv>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCandidateCv>>,
+          TError,
+          Awaited<ReturnType<typeof getCandidateCv>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCandidateCv<TData = Awaited<ReturnType<typeof getCandidateCv>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCv>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get Candidate Cv
+ */
+
+export function useGetCandidateCv<TData = Awaited<ReturnType<typeof getCandidateCv>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCv>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCandidateCvQueryOptions(candidateId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getDeleteCandidateCvUrl = (candidateId: string,) => {
+
+
+
+
+  return `/api/v1/candidates/${candidateId}/cv`
+}
+
+/**
+ * @summary Delete Candidate Cv
+ */
+export const deleteCandidateCv = async (candidateId: string, options?: Parameters<typeof api>[1]): Promise<CandidateOut> => {
+
+  return api<CandidateOut>(getDeleteCandidateCvUrl(candidateId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteCandidateCvMutationKey = () => ['deleteCandidateCv'] as const;
+
+export const getDeleteCandidateCvMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCandidateCv>>, TError,DeleteCandidateCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteCandidateCv>>, TError,DeleteCandidateCvMutationVariables, TContext> => {
+
+const mutationKey = getDeleteCandidateCvMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteCandidateCv>>, DeleteCandidateCvMutationVariables> = (props) => {
+          const {candidateId} = props ?? {};
+
+          return  deleteCandidateCv(candidateId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteCandidateCvMutationResult = NonNullable<Awaited<ReturnType<typeof deleteCandidateCv>>>
+
+    export type DeleteCandidateCvMutationError = ErrorType<ErrorOut>
+    export type DeleteCandidateCvMutationVariables = {candidateId: string}
+
+    /**
+ * @summary Delete Candidate Cv
+ */
+export const useDeleteCandidateCv = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCandidateCv>>, TError,DeleteCandidateCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteCandidateCv>>,
+        TError,
+        DeleteCandidateCvMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteCandidateCvMutationOptions(options), queryClient);
+    }
+    export const getGetCandidateCvFileUrl = (candidateId: string,) => {
+
+
+
+
+  return `/api/v1/candidates/${candidateId}/cv-file`
+}
+
+/**
+ * @summary Get Candidate Cv File
+ */
+export const getCandidateCvFile = async (candidateId: string, options?: Parameters<typeof api>[1]): Promise<void> => {
+
+  return api<void>(getGetCandidateCvFileUrl(candidateId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCandidateCvFileQueryKey = (candidateId: string,) => {
+    return [
+    `/api/v1/candidates/${candidateId}/cv-file`
+    ] as const;
+    }
+
+
+export const getGetCandidateCvFileQueryOptions = <TData = Awaited<ReturnType<typeof getCandidateCvFile>>, TError = ErrorType<ErrorOut>>(candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCvFile>>, TError, TData>>, request?: SecondParameter<typeof api>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCandidateCvFileQueryKey(candidateId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCandidateCvFile>>> = ({ signal }) => getCandidateCvFile(candidateId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: candidateId !== null && candidateId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCandidateCvFile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCandidateCvFileQueryResult = NonNullable<Awaited<ReturnType<typeof getCandidateCvFile>>>
+export type GetCandidateCvFileQueryError = ErrorType<ErrorOut>
+
+
+export function useGetCandidateCvFile<TData = Awaited<ReturnType<typeof getCandidateCvFile>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCvFile>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCandidateCvFile>>,
+          TError,
+          Awaited<ReturnType<typeof getCandidateCvFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCandidateCvFile<TData = Awaited<ReturnType<typeof getCandidateCvFile>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCvFile>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCandidateCvFile>>,
+          TError,
+          Awaited<ReturnType<typeof getCandidateCvFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCandidateCvFile<TData = Awaited<ReturnType<typeof getCandidateCvFile>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCvFile>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get Candidate Cv File
+ */
+
+export function useGetCandidateCvFile<TData = Awaited<ReturnType<typeof getCandidateCvFile>>, TError = ErrorType<ErrorOut>>(
+ candidateId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCandidateCvFile>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCandidateCvFileQueryOptions(candidateId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCreateCvComparisonUrl = (candidateId: string,) => {
+
+
+
+
+  return `/api/v1/candidates/${candidateId}/cv-comparisons`
+}
+
+/**
+ * @summary Create Cv Comparison
+ */
+export const createCvComparison = async (candidateId: string,
+    cvComparisonIn: CvComparisonIn, options?: Parameters<typeof api>[1]): Promise<CvComparisonOut> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return api<CvComparisonOut>(getCreateCvComparisonUrl(candidateId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(cvComparisonIn)
+  }
+);}
+
+
+
+
+
+export const getCreateCvComparisonMutationKey = () => ['createCvComparison'] as const;
+
+export const getCreateCvComparisonMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCvComparison>>, TError,CreateCvComparisonMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCvComparison>>, TError,CreateCvComparisonMutationVariables, TContext> => {
+
+const mutationKey = getCreateCvComparisonMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCvComparison>>, CreateCvComparisonMutationVariables> = (props) => {
+          const {candidateId,data} = props ?? {};
+
+          return  createCvComparison(candidateId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCvComparisonMutationResult = NonNullable<Awaited<ReturnType<typeof createCvComparison>>>
+    export type CreateCvComparisonMutationBody = CvComparisonIn
+    export type CreateCvComparisonMutationError = ErrorType<ErrorOut>
+    export type CreateCvComparisonMutationVariables = {candidateId: string;data: CvComparisonIn}
+
+    /**
+ * @summary Create Cv Comparison
+ */
+export const useCreateCvComparison = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCvComparison>>, TError,CreateCvComparisonMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createCvComparison>>,
+        TError,
+        CreateCvComparisonMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateCvComparisonMutationOptions(options), queryClient);
+    }

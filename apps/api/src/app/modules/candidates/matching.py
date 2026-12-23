@@ -15,6 +15,8 @@ from app.modules.assessors.schemas import AssessorOut
 from app.modules.candidates import ai, rules
 from app.modules.candidates.models import AssessorMatch, Candidate, Certification
 from app.modules.candidates.schemas import MatchingListOut, MatchingRowOut, MatchSummaryOut
+from app.modules.cvs.models import CvFile
+from app.modules.prompts.service import instructions_for
 
 
 async def assessor_fingerprint(db: AsyncSession) -> str:
@@ -32,7 +34,15 @@ async def assessor_fingerprint(db: AsyncSession) -> str:
             Assessor.active,
         ).order_by(Assessor.id)
     )
-    payload = json.dumps([list(row) for row in rows.all()], default=str)
+    cvs = await db.execute(
+        select(CvFile.owner_id, CvFile.extracted_text)
+        .where(CvFile.owner_kind == "assessor")
+        .order_by(CvFile.owner_id)
+    )
+    payload = json.dumps(
+        {"assessors": [list(row) for row in rows.all()], "cvs": [list(row) for row in cvs.all()]},
+        default=str,
+    )
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
@@ -41,7 +51,11 @@ SHORTLIST = 20
 
 
 async def score_assessors(
-    candidate: Candidate, assessors: list[Assessor], *, use_llm: bool
+    db: AsyncSession,
+    candidate: Candidate,
+    assessors: list[Assessor],
+    *,
+    use_llm: bool,
 ) -> tuple[list[tuple[Assessor, dict[str, Any]]], str]:
     """(assessor, score parts) pairs and the engine label.
 
@@ -68,6 +82,7 @@ async def score_assessors(
             }
             for assessor, _ in shortlist
         ],
+        instructions=await instructions_for(db, "assessor_fit"),
     )
     if found is None:
         return scored, ai.FALLBACK
@@ -102,7 +117,7 @@ async def recalculate(db: AsyncSession, candidate: Candidate, *, use_llm: bool =
             .order_by(Assessor.id)
         )
     ).all()
-    scored, engine = await score_assessors(candidate, list(assessors), use_llm=use_llm)
+    scored, engine = await score_assessors(db, candidate, list(assessors), use_llm=use_llm)
     candidate.intelligence = {
         **candidate.intelligence,
         "matching": {**candidate.intelligence["matching"], "engine": engine},

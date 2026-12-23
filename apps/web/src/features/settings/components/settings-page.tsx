@@ -10,6 +10,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { ErrorState, LoadingState } from "@/shared/ui/query-state";
 import { AuditLogList } from "./audit-log-list";
 import { ChangePasswordForm } from "./change-password-form";
+import { PromptSettingsPanel } from "./prompt-settings-panel";
 import { WorkspacePanel } from "./workspace-panel";
 
 export function SettingsPage() {
@@ -19,7 +20,7 @@ export function SettingsPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Pengaturan"
-        description="Profil, keamanan akun, dan aktivitas workspace."
+        description="Profil, keamanan akun, instruksi AI, dan aktivitas workspace."
       />
       {me.isPending && <LoadingState message="Memuat profil…" />}
       {me.isError && (
@@ -59,6 +60,7 @@ export function SettingsPage() {
               <ChangePasswordForm />
             </CardContent>
           </Card>
+          {canManageMembers(me.data.user.role) && <PromptSettingsPanel />}
           {canManageMembers(me.data.user.role) && (
             <Card>
               <CardHeader>
