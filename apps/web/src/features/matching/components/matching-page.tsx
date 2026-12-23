@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { availabilities, availabilityLabels } from "@/features/assessors/types";
+import { CvComparison } from "@/features/candidates/components/cv-comparison";
 import { MatchBreakdown } from "@/features/candidates/components/recommendation-panel";
 import { certifications, industries, industryLabel } from "@/features/candidates/types";
 import { errorMessage } from "@/shared/api/client";
@@ -252,6 +253,11 @@ function Reasoning({ candidateId }: { candidateId: string }) {
     <div className="grid gap-3 rounded-lg bg-muted p-3">
       <p className="text-sm">{top.reasoning}</p>
       <MatchBreakdown match={top} />
+      <CvComparison
+        candidateId={candidateId}
+        assessorId={top.assessor_id}
+        assessorName={top.assessor.name}
+      />
     </div>
   );
 }

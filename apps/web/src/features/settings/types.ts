@@ -14,4 +14,6 @@ export const auditActionLabels: Record<string, string> = {
   "item.deleted": "Menghapus item",
   "member.role_changed": "Mengubah peran anggota",
   "member.status_changed": "Mengubah status anggota",
+  "prompt.updated": "Mengubah instruksi AI",
+  "prompt.reset": "Mengembalikan instruksi AI bawaan",
 };

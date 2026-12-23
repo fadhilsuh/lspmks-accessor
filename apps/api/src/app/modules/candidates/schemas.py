@@ -11,6 +11,7 @@ from app.modules.candidates.models import (
     LeadStatus,
     ScreeningStatus,
 )
+from app.modules.cvs.schemas import CvFileOut
 
 
 class CandidateIn(BaseModel):
@@ -100,6 +101,7 @@ class CandidateOut(BaseModel):
     certification_selected: Certification
     previous_training: bool
     cv_text: str
+    cv_file: CvFileOut | None
     screening_status: ScreeningStatus
     screening_score: int
     screening: ScreeningOut | None
@@ -164,3 +166,4 @@ class AssessorDetailOut(BaseModel):
     assessor: AssessorOut
     candidates: list[AssignedCandidateOut]
     statistics: AssessorStatisticsOut
+    cv: CvFileOut | None

@@ -28,7 +28,9 @@ import type {
   AssessorIn,
   AssessorListOut,
   AssessorOut,
+  BodyCreateAssessorCv,
   BodyCreateAssessorImport,
+  CvFileOut,
   ErrorOut,
   ImportMappingIn,
   ImportResultOut,
@@ -597,3 +599,352 @@ export const useUpdateAssessor = <TError = ErrorType<ErrorOut>,
       > => {
       return useMutation(getUpdateAssessorMutationOptions(options), queryClient);
     }
+    export const getCreateAssessorCvUrl = (assessorId: string,) => {
+
+
+
+
+  return `/api/v1/assessors/${assessorId}/cv`
+}
+
+/**
+ * @summary Create Assessor Cv
+ */
+export const createAssessorCv = async (assessorId: string,
+    bodyCreateAssessorCv: BodyCreateAssessorCv, options?: Parameters<typeof api>[1]): Promise<CvFileOut> => {
+    const formData = new FormData();
+formData.append(`file`, bodyCreateAssessorCv.file);
+
+  return api<CvFileOut>(getCreateAssessorCvUrl(assessorId),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getCreateAssessorCvMutationKey = () => ['createAssessorCv'] as const;
+
+export const getCreateAssessorCvMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAssessorCv>>, TError,CreateAssessorCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAssessorCv>>, TError,CreateAssessorCvMutationVariables, TContext> => {
+
+const mutationKey = getCreateAssessorCvMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAssessorCv>>, CreateAssessorCvMutationVariables> = (props) => {
+          const {assessorId,data} = props ?? {};
+
+          return  createAssessorCv(assessorId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAssessorCvMutationResult = NonNullable<Awaited<ReturnType<typeof createAssessorCv>>>
+    export type CreateAssessorCvMutationBody = BodyCreateAssessorCv
+    export type CreateAssessorCvMutationError = ErrorType<ErrorOut>
+    export type CreateAssessorCvMutationVariables = {assessorId: string;data: BodyCreateAssessorCv}
+
+    /**
+ * @summary Create Assessor Cv
+ */
+export const useCreateAssessorCv = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAssessorCv>>, TError,CreateAssessorCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAssessorCv>>,
+        TError,
+        CreateAssessorCvMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAssessorCvMutationOptions(options), queryClient);
+    }
+    export const getGetAssessorCvUrl = (assessorId: string,) => {
+
+
+
+
+  return `/api/v1/assessors/${assessorId}/cv`
+}
+
+/**
+ * @summary Get Assessor Cv
+ */
+export const getAssessorCv = async (assessorId: string, options?: Parameters<typeof api>[1]): Promise<CvFileOut> => {
+
+  return api<CvFileOut>(getGetAssessorCvUrl(assessorId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAssessorCvQueryKey = (assessorId: string,) => {
+    return [
+    `/api/v1/assessors/${assessorId}/cv`
+    ] as const;
+    }
+
+
+export const getGetAssessorCvQueryOptions = <TData = Awaited<ReturnType<typeof getAssessorCv>>, TError = ErrorType<ErrorOut>>(assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCv>>, TError, TData>>, request?: SecondParameter<typeof api>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAssessorCvQueryKey(assessorId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAssessorCv>>> = ({ signal }) => getAssessorCv(assessorId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: assessorId !== null && assessorId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAssessorCv>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAssessorCvQueryResult = NonNullable<Awaited<ReturnType<typeof getAssessorCv>>>
+export type GetAssessorCvQueryError = ErrorType<ErrorOut>
+
+
+export function useGetAssessorCv<TData = Awaited<ReturnType<typeof getAssessorCv>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCv>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssessorCv>>,
+          TError,
+          Awaited<ReturnType<typeof getAssessorCv>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAssessorCv<TData = Awaited<ReturnType<typeof getAssessorCv>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCv>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssessorCv>>,
+          TError,
+          Awaited<ReturnType<typeof getAssessorCv>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAssessorCv<TData = Awaited<ReturnType<typeof getAssessorCv>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCv>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get Assessor Cv
+ */
+
+export function useGetAssessorCv<TData = Awaited<ReturnType<typeof getAssessorCv>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCv>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAssessorCvQueryOptions(assessorId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getDeleteAssessorCvUrl = (assessorId: string,) => {
+
+
+
+
+  return `/api/v1/assessors/${assessorId}/cv`
+}
+
+/**
+ * @summary Delete Assessor Cv
+ */
+export const deleteAssessorCv = async (assessorId: string, options?: Parameters<typeof api>[1]): Promise<CvFileOut> => {
+
+  return api<CvFileOut>(getDeleteAssessorCvUrl(assessorId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteAssessorCvMutationKey = () => ['deleteAssessorCv'] as const;
+
+export const getDeleteAssessorCvMutationOptions = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAssessorCv>>, TError,DeleteAssessorCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteAssessorCv>>, TError,DeleteAssessorCvMutationVariables, TContext> => {
+
+const mutationKey = getDeleteAssessorCvMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteAssessorCv>>, DeleteAssessorCvMutationVariables> = (props) => {
+          const {assessorId} = props ?? {};
+
+          return  deleteAssessorCv(assessorId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteAssessorCvMutationResult = NonNullable<Awaited<ReturnType<typeof deleteAssessorCv>>>
+
+    export type DeleteAssessorCvMutationError = ErrorType<ErrorOut>
+    export type DeleteAssessorCvMutationVariables = {assessorId: string}
+
+    /**
+ * @summary Delete Assessor Cv
+ */
+export const useDeleteAssessorCv = <TError = ErrorType<ErrorOut>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAssessorCv>>, TError,DeleteAssessorCvMutationVariables, TContext>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteAssessorCv>>,
+        TError,
+        DeleteAssessorCvMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteAssessorCvMutationOptions(options), queryClient);
+    }
+    export const getGetAssessorCvFileUrl = (assessorId: string,) => {
+
+
+
+
+  return `/api/v1/assessors/${assessorId}/cv-file`
+}
+
+/**
+ * @summary Get Assessor Cv File
+ */
+export const getAssessorCvFile = async (assessorId: string, options?: Parameters<typeof api>[1]): Promise<void> => {
+
+  return api<void>(getGetAssessorCvFileUrl(assessorId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAssessorCvFileQueryKey = (assessorId: string,) => {
+    return [
+    `/api/v1/assessors/${assessorId}/cv-file`
+    ] as const;
+    }
+
+
+export const getGetAssessorCvFileQueryOptions = <TData = Awaited<ReturnType<typeof getAssessorCvFile>>, TError = ErrorType<ErrorOut>>(assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCvFile>>, TError, TData>>, request?: SecondParameter<typeof api>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAssessorCvFileQueryKey(assessorId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAssessorCvFile>>> = ({ signal }) => getAssessorCvFile(assessorId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: assessorId !== null && assessorId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAssessorCvFile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAssessorCvFileQueryResult = NonNullable<Awaited<ReturnType<typeof getAssessorCvFile>>>
+export type GetAssessorCvFileQueryError = ErrorType<ErrorOut>
+
+
+export function useGetAssessorCvFile<TData = Awaited<ReturnType<typeof getAssessorCvFile>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCvFile>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssessorCvFile>>,
+          TError,
+          Awaited<ReturnType<typeof getAssessorCvFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAssessorCvFile<TData = Awaited<ReturnType<typeof getAssessorCvFile>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCvFile>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssessorCvFile>>,
+          TError,
+          Awaited<ReturnType<typeof getAssessorCvFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAssessorCvFile<TData = Awaited<ReturnType<typeof getAssessorCvFile>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCvFile>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get Assessor Cv File
+ */
+
+export function useGetAssessorCvFile<TData = Awaited<ReturnType<typeof getAssessorCvFile>>, TError = ErrorType<ErrorOut>>(
+ assessorId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssessorCvFile>>, TError, TData>>, request?: SecondParameter<typeof api>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAssessorCvFileQueryOptions(assessorId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

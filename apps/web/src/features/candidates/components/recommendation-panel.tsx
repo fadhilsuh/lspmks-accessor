@@ -9,6 +9,7 @@ import type { CandidateOut, MatchOut } from "@/shared/api/generated/model";
 import { Button } from "@/shared/ui/button";
 import { Meter } from "@/shared/ui/meter";
 import { Panel } from "@/shared/ui/panel";
+import { CvComparison } from "./cv-comparison";
 
 const DIMENSIONS = [
   ["Spesialisasi", "specialization_score", 30],
@@ -54,6 +55,18 @@ export function RecommendationPanel({ candidate }: { candidate: CandidateOut }) 
       </div>
       <p className="text-sm text-muted-foreground">{top.reasoning}</p>
       <MatchBreakdown match={top} />
+      <CvComparison
+        candidateId={candidate.id}
+        assessorId={top.assessor_id}
+        assessorName={top.assessor.name}
+      />
+      {candidate.assessor && candidate.assessor.id !== top.assessor_id && (
+        <CvComparison
+          candidateId={candidate.id}
+          assessorId={candidate.assessor.id}
+          assessorName={candidate.assessor.name}
+        />
+      )}
       <Button
         variant={assigned ? "outline" : "default"}
         disabled={assigned || assign.isPending}

@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, File, Response, UploadFile
 from app.core.auth import require_role
 from app.core.db import DB
 from app.core.identity import User
+from app.modules.activity.service import log
 from app.modules.assessors import rules, service
 from app.modules.assessors.schemas import (
     AssessorImportOut,
@@ -16,6 +17,9 @@ from app.modules.assessors.schemas import (
     ImportResultOut,
     ImportValidationOut,
 )
+from app.modules.cvs import rules as cv_rules
+from app.modules.cvs import service as cvs
+from app.modules.cvs.schemas import CvFileOut
 
 router = APIRouter(tags=["assessors"])
 
@@ -66,3 +70,52 @@ async def update_assessor(
     db: DB, user: CertificationUser, assessor_id: uuid.UUID, payload: AssessorIn
 ) -> AssessorOut:
     return AssessorOut.model_validate(await service.update_assessor(db, user, assessor_id, payload))
+
+
+@router.post("/assessors/{assessor_id}/cv", status_code=201)
+async def create_assessor_cv(
+    db: DB,
+    user: CertificationUser,
+    assessor_id: uuid.UUID,
+    file: Annotated[UploadFile, File()],
+) -> CvFileOut:
+    await service.get_assessor(db, assessor_id)
+    data = await file.read(cv_rules.MAX_BYTES + 1)
+    stored = await cvs.save_file(
+        db,
+        user,
+        owner_kind="assessor",
+        owner_id=assessor_id,
+        filename=file.filename or "cv.txt",
+        data=data,
+    )
+    log(db, "cv_uploaded", user=user, details={"assessor_id": str(assessor_id)})
+    return await cvs.file_out(db, stored)
+
+
+@router.get("/assessors/{assessor_id}/cv")
+async def get_assessor_cv(db: DB, _: CertificationUser, assessor_id: uuid.UUID) -> CvFileOut:
+    await service.get_assessor(db, assessor_id)
+    return await cvs.file_out(db, await cvs.require_file(db, "assessor", assessor_id))
+
+
+@router.get("/assessors/{assessor_id}/cv-file", response_class=Response)
+async def get_assessor_cv_file(db: DB, _: CertificationUser, assessor_id: uuid.UUID) -> Response:
+    await service.get_assessor(db, assessor_id)
+    stored = await cvs.require_file(db, "assessor", assessor_id)
+    filename = stored.filename.replace('"', "")
+    return Response(
+        stored.content,
+        media_type=stored.content_type,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.delete("/assessors/{assessor_id}/cv")
+async def delete_assessor_cv(db: DB, user: CertificationUser, assessor_id: uuid.UUID) -> CvFileOut:
+    await service.get_assessor(db, assessor_id)
+    stored = await cvs.require_file(db, "assessor", assessor_id)
+    out = await cvs.file_out(db, stored)
+    await cvs.delete_file(db, "assessor", assessor_id)
+    log(db, "cv_deleted", user=user, details={"assessor_id": str(assessor_id)})
+    return out

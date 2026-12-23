@@ -140,3 +140,38 @@ CANDIDATES = [
     ("Bayu Kurniawan", "Energi Hijau", "Safety Manager", "Energy", 6, "CRMO"),
     ("Tiara Anindya", "Bank Samudra", "Risk Director", "Banking", 14, "CRMA"),
 ]
+# Demo CV text for the first assessors; empty means no file is seeded.
+ASSESSOR_CVS = [
+    (
+        "Dr. Budi Santoso\nEnterprise Risk Management assessor, 15 years.\n"
+        "Certified CRMP, CRMA and Enterprise Risk Management.\n"
+        "Industry experience: Banking, Insurance.\n"
+        "Led risk management, audit and compliance assessments for banks in Jakarta.\n"
+        "Focus on enterprise risk, leadership and internal control reviews."
+    ),
+    (
+        "Dewi Kartika\nOperational Risk Management assessor, 18 years.\n"
+        "Certified CRMO, CRMP and Operational Risk Management.\n"
+        "Industry experience: Manufacturing, Banking.\n"
+        "Assessed operational risk, audit and compliance programmes in Bandung plants.\n"
+        "Strong in internal control and risk management for factory operations."
+    ),
+    (
+        "Arif Hidayat\nFinancial Risk Management assessor, 12 years.\n"
+        "Certified CRMP and CRMA.\n"
+        "Industry experience: Banking, Fintech.\n"
+        "Reviewed credit risk, market risk and compliance for Jakarta lenders.\n"
+        "Background in audit and risk management for digital finance."
+    ),
+    (
+        "Dr. Ratna Wijaya\nEnterprise Risk Management assessor, 20 years.\n"
+        "Certified CRMA, CRMP and Enterprise Risk Management.\n"
+        "Industry experience: Government, Energy.\n"
+        "Led enterprise risk and leadership assessments for public agencies.\n"
+        "Experience in audit, compliance and internal control."
+    ),
+    "",
+    "",
+    "",
+    "",
+]

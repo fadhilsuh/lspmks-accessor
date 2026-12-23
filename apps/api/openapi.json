@@ -301,6 +301,177 @@
         }
       }
     },
+    "/api/v1/assessors/{assessor_id}/cv": {
+      "post": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Create Assessor Cv",
+        "operationId": "create_assessor_cv",
+        "parameters": [
+          {
+            "name": "assessor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessor Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_assessor_cv"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvFileOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Get Assessor Cv",
+        "operationId": "get_assessor_cv",
+        "parameters": [
+          {
+            "name": "assessor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessor Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvFileOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Delete Assessor Cv",
+        "operationId": "delete_assessor_cv",
+        "parameters": [
+          {
+            "name": "assessor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessor Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvFileOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/assessors/{assessor_id}/cv-file": {
+      "get": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Get Assessor Cv File",
+        "operationId": "get_assessor_cv_file",
+        "parameters": [
+          {
+            "name": "assessor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessor Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
     "/api/v1/audit-logs": {
       "get": {
         "tags": [
@@ -1086,6 +1257,271 @@
               }
             },
             "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/cv": {
+      "post": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Create Candidate Cv",
+        "operationId": "create_candidate_cv",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_candidate_cv"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Get Candidate Cv",
+        "operationId": "get_candidate_cv",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvFileOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Delete Candidate Cv",
+        "operationId": "delete_candidate_cv",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/cv-file": {
+      "get": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Get Candidate Cv File",
+        "operationId": "get_candidate_cv_file",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/cv-comparisons": {
+      "post": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Create Cv Comparison",
+        "operationId": "create_cv_comparison",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CvComparisonIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvComparisonOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/cv-extractions": {
+      "post": {
+        "tags": [
+          "cvs"
+        ],
+        "summary": "Create Cv Extraction",
+        "operationId": "create_cv_extraction",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_cv_extraction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvExtractionOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
           }
         }
       }
@@ -2049,6 +2485,186 @@
           }
         }
       }
+    },
+    "/api/v1/prompt-settings": {
+      "get": {
+        "tags": [
+          "prompts"
+        ],
+        "summary": "List Prompt Settings",
+        "operationId": "list_prompt_settings",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromptSettingListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prompt-settings/{key}": {
+      "get": {
+        "tags": [
+          "prompts"
+        ],
+        "summary": "Get Prompt Setting",
+        "operationId": "get_prompt_setting",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "cv_comparison",
+                "assessor_fit",
+                "screening_explanation"
+              ],
+              "type": "string",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromptSettingOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "prompts"
+        ],
+        "summary": "Update Prompt Setting",
+        "operationId": "update_prompt_setting",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "cv_comparison",
+                "assessor_fit",
+                "screening_explanation"
+              ],
+              "type": "string",
+              "title": "Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromptSettingIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromptSettingOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/prompt-settings/{key}/reset": {
+      "post": {
+        "tags": [
+          "prompts"
+        ],
+        "summary": "Reset Prompt Setting",
+        "operationId": "reset_prompt_setting",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "cv_comparison",
+                "assessor_fit",
+                "screening_explanation"
+              ],
+              "type": "string",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromptSettingOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2215,6 +2831,9 @@
           "assessor_assigned",
           "assessor_updated",
           "assessors_imported",
+          "cv_uploaded",
+          "cv_deleted",
+          "cv_compared",
           "lead_generated",
           "lead_updated",
           "sent_to_marketing",
@@ -2408,13 +3027,24 @@
           },
           "statistics": {
             "$ref": "#/components/schemas/AssessorStatisticsOut"
+          },
+          "cv": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CvFileOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "assessor",
           "candidates",
-          "statistics"
+          "statistics",
+          "cv"
         ],
         "title": "AssessorDetailOut"
       },
@@ -2821,6 +3451,20 @@
         ],
         "title": "AuditLogOut"
       },
+      "Body_create_assessor_cv": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_assessor_cv"
+      },
       "Body_create_assessor_import": {
         "properties": {
           "file": {
@@ -2834,6 +3478,34 @@
           "file"
         ],
         "title": "Body_create_assessor_import"
+      },
+      "Body_create_candidate_cv": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_candidate_cv"
+      },
+      "Body_create_cv_extraction": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_cv_extraction"
       },
       "CampaignIn": {
         "properties": {
@@ -3067,6 +3739,16 @@
             "type": "string",
             "title": "Cv Text"
           },
+          "cv_file": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CvFileOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "screening_status": {
             "$ref": "#/components/schemas/ScreeningStatus"
           },
@@ -3140,6 +3822,7 @@
           "certification_selected",
           "previous_training",
           "cv_text",
+          "cv_file",
           "screening_status",
           "screening_score",
           "screening",
@@ -3343,6 +4026,162 @@
           "last_channel"
         ],
         "title": "ConversationOut"
+      },
+      "CvComparisonIn": {
+        "properties": {
+          "assessor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessor Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessor_id"
+        ],
+        "title": "CvComparisonIn"
+      },
+      "CvComparisonOut": {
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "assessor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessor Id"
+          },
+          "score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "scheme_match": {
+            "type": "boolean",
+            "title": "Scheme Match"
+          },
+          "competency_overlap": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Competency Overlap"
+          },
+          "experience_summary": {
+            "type": "string",
+            "title": "Experience Summary"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "assessor_has_cv": {
+            "type": "boolean",
+            "title": "Assessor Has Cv"
+          },
+          "candidate_has_cv": {
+            "type": "boolean",
+            "title": "Candidate Has Cv"
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "assessor_id",
+          "score",
+          "scheme_match",
+          "competency_overlap",
+          "experience_summary",
+          "gaps",
+          "explanation",
+          "engine",
+          "assessor_has_cv",
+          "candidate_has_cv"
+        ],
+        "title": "CvComparisonOut"
+      },
+      "CvExtractionOut": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "size_bytes",
+          "text"
+        ],
+        "title": "CvExtractionOut"
+      },
+      "CvFileOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "extracted_text": {
+            "type": "string",
+            "title": "Extracted Text"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Uploaded At"
+          },
+          "uploaded_by_name": {
+            "type": "string",
+            "title": "Uploaded By Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "filename",
+          "content_type",
+          "size_bytes",
+          "extracted_text",
+          "uploaded_at",
+          "uploaded_by_name"
+        ],
+        "title": "CvFileOut",
+        "description": "Metadata and extracted text. The original bytes are downloaded separately."
       },
       "DashboardInsightsOut": {
         "properties": {
@@ -4442,6 +5281,95 @@
           "ok"
         ],
         "title": "OkOut"
+      },
+      "PromptKey": {
+        "type": "string",
+        "enum": [
+          "cv_comparison",
+          "assessor_fit",
+          "screening_explanation"
+        ]
+      },
+      "PromptSettingIn": {
+        "properties": {
+          "instructions": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 20,
+            "title": "Instructions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instructions"
+        ],
+        "title": "PromptSettingIn"
+      },
+      "PromptSettingListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PromptSettingOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "PromptSettingListOut"
+      },
+      "PromptSettingOut": {
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/PromptKey"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "instructions": {
+            "type": "string",
+            "title": "Instructions"
+          },
+          "default_instructions": {
+            "type": "string",
+            "title": "Default Instructions"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "updated_by_name": {
+            "type": "string",
+            "title": "Updated By Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "instructions",
+          "default_instructions",
+          "is_default",
+          "updated_at",
+          "updated_by_name"
+        ],
+        "title": "PromptSettingOut"
       },
       "RecipientOut": {
         "properties": {

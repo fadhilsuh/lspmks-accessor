@@ -1,13 +1,14 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, File, Query, Response, UploadFile
 
 from app.core.auth import require_role
 from app.core.db import DB
 from app.core.identity import User
+from app.modules.activity.service import log
 from app.modules.assessors.models import AssessorAvailability
-from app.modules.candidates import matching, service
+from app.modules.candidates import comparison, matching, service
 from app.modules.candidates.models import Certification
 from app.modules.candidates.schemas import (
     AssessorDetailOut,
@@ -17,6 +18,9 @@ from app.modules.candidates.schemas import (
     CandidateOut,
     MatchingListOut,
 )
+from app.modules.cvs import rules as cv_rules
+from app.modules.cvs import service as cvs
+from app.modules.cvs.schemas import CvComparisonIn, CvComparisonOut, CvFileOut
 
 router = APIRouter(tags=["candidates"])
 
@@ -80,3 +84,56 @@ async def list_matching(
 @router.get("/assessors/{assessor_id}")
 async def get_assessor(db: DB, _: CertificationUser, assessor_id: uuid.UUID) -> AssessorDetailOut:
     return await service.assessor_detail(db, assessor_id)
+
+
+@router.post("/candidates/{candidate_id}/cv", status_code=201)
+async def create_candidate_cv(
+    db: DB,
+    user: CertificationUser,
+    candidate_id: uuid.UUID,
+    file: Annotated[UploadFile, File()],
+) -> CandidateOut:
+    data = await file.read(cv_rules.MAX_BYTES + 1)
+    return await service.attach_candidate_cv(
+        db, user, candidate_id, file.filename or "cv.txt", data
+    )
+
+
+@router.get("/candidates/{candidate_id}/cv")
+async def get_candidate_cv(db: DB, _: CertificationUser, candidate_id: uuid.UUID) -> CvFileOut:
+    await service.get_candidate(db, candidate_id)
+    return await cvs.file_out(db, await cvs.require_file(db, "candidate", candidate_id))
+
+
+@router.get("/candidates/{candidate_id}/cv-file", response_class=Response)
+async def get_candidate_cv_file(db: DB, _: CertificationUser, candidate_id: uuid.UUID) -> Response:
+    await service.get_candidate(db, candidate_id)
+    stored = await cvs.require_file(db, "candidate", candidate_id)
+    filename = stored.filename.replace('"', "")
+    return Response(
+        stored.content,
+        media_type=stored.content_type,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.delete("/candidates/{candidate_id}/cv")
+async def delete_candidate_cv(
+    db: DB, user: CertificationUser, candidate_id: uuid.UUID
+) -> CandidateOut:
+    return await service.remove_candidate_cv(db, user, candidate_id)
+
+
+@router.post("/candidates/{candidate_id}/cv-comparisons")
+async def create_cv_comparison(
+    db: DB, user: CertificationUser, candidate_id: uuid.UUID, payload: CvComparisonIn
+) -> CvComparisonOut:
+    result = await comparison.compare_cvs(db, candidate_id, payload.assessor_id)
+    log(
+        db,
+        "cv_compared",
+        candidate_id=candidate_id,
+        user=user,
+        details={"assessor_id": str(payload.assessor_id), "engine": result.engine},
+    )
+    return result

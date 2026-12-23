@@ -22,6 +22,8 @@ from app.modules.candidates.schemas import (
     LeadRecordOut,
     MatchOut,
 )
+from app.modules.cvs import service as cvs
+from app.modules.prompts.service import instructions_for
 
 NOT_FOUND = "Kandidat tidak ditemukan"
 
@@ -48,6 +50,7 @@ async def candidates_out(db: AsyncSession, candidates: Sequence[Candidate]) -> l
         lead.candidate_id: LeadRecordOut.model_validate(lead)
         for lead in (await db.scalars(select(Lead).where(Lead.candidate_id.in_(ids)))).all()
     }
+    cv_files = await cvs.files_by_owner(db, "candidate", ids)
     result = []
     for candidate in candidates:
         intelligence = candidate.intelligence
@@ -56,9 +59,11 @@ async def candidates_out(db: AsyncSession, candidates: Sequence[Candidate]) -> l
             for field in CandidateOut.model_fields
             if field in Candidate.__table__.columns
         }
+        stored = cv_files.get(candidate.id)
         result.append(
             CandidateOut(
                 **columns,
+                cv_file=await cvs.file_out(db, stored) if stored else None,
                 screening=intelligence.get("screening"),
                 lead_score=intelligence.get("lead"),
                 engine=intelligence.get("engine", ""),
@@ -95,7 +100,9 @@ async def list_candidates(db: AsyncSession) -> list[CandidateOut]:
 async def process(db: AsyncSession, candidate: Candidate) -> None:
     """Screen, score the lead potential, then refresh the recommendations."""
     result = rules.screening(candidate)
-    result["reasoning"], engine = await ai.narrative(result["reasoning"])
+    result["reasoning"], engine = await ai.narrative(
+        result["reasoning"], await instructions_for(db, "screening_explanation")
+    )
     candidate.screening_score = result["score"]
     candidate.screening_status = result["status"]
     candidate.intelligence = {
@@ -214,4 +221,38 @@ async def assessor_detail(db: AsyncSession, assessor_id: uuid.UUID) -> AssessorD
             top_industry=top([c.industry for c in candidates]),
             top_certification=top([c.certification_selected for c in candidates]),
         ),
+        cv=await _assessor_cv(db, assessor_id),
     )
+
+
+async def _assessor_cv(db: AsyncSession, assessor_id: uuid.UUID):
+    stored = await cvs.get_file(db, "assessor", assessor_id)
+    return await cvs.file_out(db, stored) if stored else None
+
+
+async def attach_candidate_cv(
+    db: AsyncSession, user: User, candidate_id: uuid.UUID, filename: str, data: bytes
+) -> CandidateOut:
+    candidate = await get_candidate(db, candidate_id, lock=True)
+    stored = await cvs.save_file(
+        db,
+        user,
+        owner_kind="candidate",
+        owner_id=candidate.id,
+        filename=filename,
+        data=data,
+    )
+    candidate.cv_text = stored.extracted_text
+    log(db, "cv_uploaded", candidate_id=candidate.id, user=user, details={"filename": filename})
+    await process(db, candidate)
+    return await candidate_out(db, candidate)
+
+
+async def remove_candidate_cv(
+    db: AsyncSession, user: User, candidate_id: uuid.UUID
+) -> CandidateOut:
+    candidate = await get_candidate(db, candidate_id, lock=True)
+    await cvs.delete_file(db, "candidate", candidate.id)
+    log(db, "cv_deleted", candidate_id=candidate.id, user=user)
+    await db.flush()
+    return await candidate_out(db, candidate)

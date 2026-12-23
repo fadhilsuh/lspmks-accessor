@@ -14,6 +14,7 @@ import { Table } from "@/shared/ui/table";
 import { loadPercent } from "../filters";
 import { availabilityLabels, availabilityVariants } from "../types";
 import { AssessorDialog } from "./assessor-dialog";
+import { AssessorCvPanel } from "./cv-panel";
 
 export function AssessorPage({ assessorId }: { assessorId: string }) {
   const detail = useGetAssessor(assessorId);
@@ -82,6 +83,7 @@ export function AssessorPage({ assessorId }: { assessorId: string }) {
               ))}
             </dl>
           </Panel>
+          <AssessorCvPanel assessorId={assessorId} cv={data.cv} />
           <Panel title="Kandidat ditugaskan" description={`${data.candidates.length} kandidat`}>
             {data.candidates.length === 0 ? (
               <p className="text-sm text-muted-foreground">Belum ada penugasan.</p>

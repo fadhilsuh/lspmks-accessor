@@ -2,7 +2,7 @@
 // keeping the session cookie first-party and CORS out of the UI contract.
 import { isPublicPage } from "@/shared/lib/routes";
 
-const TIMEOUT_MS = 15_000;
+const TIMEOUT_MS = 45_000;
 
 const PUBLIC_AUTH_PATHS = new Set([
   "/api/v1/auth/login",

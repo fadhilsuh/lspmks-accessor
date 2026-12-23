@@ -7,9 +7,11 @@
 import type { AssessorOut } from './assessor-out';
 import type { AssessorStatisticsOut } from './assessor-statistics-out';
 import type { AssignedCandidateOut } from './assigned-candidate-out';
+import type { CvFileOut } from './cv-file-out';
 
 export interface AssessorDetailOut {
   assessor: AssessorOut;
   candidates: AssignedCandidateOut[];
   statistics: AssessorStatisticsOut;
+  cv: CvFileOut | null;
 }

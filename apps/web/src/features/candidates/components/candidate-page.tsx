@@ -12,6 +12,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { Panel } from "@/shared/ui/panel";
 import { ErrorState, LoadingState } from "@/shared/ui/query-state";
 import { industryLabel, screeningLabels, screeningVariants } from "../types";
+import { CandidateCvPanel } from "./cv-panel";
 import { LeadPanel } from "./lead-panel";
 import { RecommendationPanel } from "./recommendation-panel";
 
@@ -57,6 +58,7 @@ export function CandidatePage({ candidateId }: { candidateId: string }) {
         <div className="grid items-start gap-4 xl:grid-cols-3">
           <div className="flex min-w-0 flex-col gap-4">
             <Profile candidate={candidate.data} />
+            <CandidateCvPanel candidate={candidate.data} />
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <Screening candidate={candidate.data} />

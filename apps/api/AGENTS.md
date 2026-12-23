@@ -114,6 +114,6 @@ Code, comments, config and commit messages are in English. User-facing text (API
 3. Register the router in `main.py` (one entry in `ROUTERS`).
 4. Add tests, then run `just gen` and `just check`.
 
-Modules depend in one direction: `activity` ← `assessors` ← `candidates` ← `leads` ← `messaging` ← `dashboard`; `demo` sits on top.
+Modules depend in one direction: `activity` ← `cvs` ← `assessors` ← `candidates` ← `leads` ← `messaging` ← `dashboard`; `prompts` is used by candidates; `demo` sits on top.
 
 **Done when:** `just check` is green, `alembic check` is clean, and `openapi.json` plus the generated client are committed.

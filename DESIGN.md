@@ -26,6 +26,7 @@ Geist, on Tailwind's scale: page titles from `PageHeader`, card titles from `Pan
 
 - Never send a message without showing its exact text first.
 - Never show CV text to marketing.
+- CV upload, comparison and prompt settings stay on certification and admin screens.
 
 ## Rules that always hold
 

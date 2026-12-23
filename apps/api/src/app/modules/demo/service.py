@@ -12,7 +12,8 @@ from app.modules.assessors.models import Assessor, ImportBatch
 from app.modules.audit.service import audit
 from app.modules.candidates import matching, rules
 from app.modules.candidates.models import AssessorMatch, Candidate, Lead
-from app.modules.demo.data import ASSESSORS, CANDIDATES
+from app.modules.cvs.models import CvFile
+from app.modules.demo.data import ASSESSOR_CVS, ASSESSORS, CANDIDATES
 from app.modules.messaging.models import Action, Campaign, Communication, IncomingMessage
 
 SEEDED_STATUSES = ("new", "ai_qualified", "sent_to_marketing", "interested", "converted")
@@ -28,6 +29,7 @@ BUSINESS_TABLES = (
     Candidate,
     Assessor,
     ImportBatch,
+    CvFile,
 )
 
 
@@ -56,6 +58,22 @@ async def seed_business_data(db: AsyncSession) -> None:
         ) in enumerate(ASSESSORS, 1)
     ]
     db.add_all(assessors)
+    await db.flush()
+    for assessor, text in zip(assessors, ASSESSOR_CVS, strict=True):
+        if not text:
+            continue
+        payload = text.encode()
+        db.add(
+            CvFile(
+                owner_kind="assessor",
+                owner_id=assessor.id,
+                filename=f"{assessor.name.split()[-1].lower()}-cv.txt",
+                content_type="text/plain",
+                size_bytes=len(payload),
+                content=payload,
+                extracted_text=text,
+            )
+        )
     await db.flush()
     candidates = []
     for index, (name, company, position, industry, years, certification) in enumerate(CANDIDATES):
