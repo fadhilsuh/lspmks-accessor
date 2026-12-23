@@ -22,7 +22,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 USER nobody
 EXPOSE 8000
-# Migrate, then serve. No seed here: demo data is `just seed`, never part of a deploy.
+# Migrate, create the default admin if APP_ADMIN_* is set, then serve. No seed here: demo data is `just seed`, never part of a deploy.
 # ponytail: migrating on start is safe for one replica; with several, run `alembic upgrade head`
 # once as a release/pre-deploy step instead.
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "alembic upgrade head && python -m app.admin && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

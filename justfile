@@ -43,6 +43,10 @@ migrate:
 revision message:
     cd {{api}} && uv run alembic revision --autogenerate -m "{{message}}"
 
+# Default admin from APP_ADMIN_EMAIL / APP_ADMIN_PASSWORD; no-op if it exists
+admin:
+    cd {{api}} && uv run python -m app.admin
+
 # Demo company, only into an empty database; refused in production
 seed:
     cd {{api}} && uv run python -m app.seed --if-empty
