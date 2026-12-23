@@ -46,6 +46,6 @@ The API side of the skeleton comes from Teamku's API after its foundation refact
 
 ## Consequences
 
-- A new domain is one module (`just new-module <name>`), one revision and one line in `main.py`.
+- A new domain is one module (a folder under `modules/`), one revision and one line in `main.py`.
 - A new library has to be async or wrapped in `anyio.to_thread.run_sync`.
 - Migrating on container start is safe for one replica only. With several replicas, run migrations as a release step.

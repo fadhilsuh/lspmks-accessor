@@ -2,31 +2,30 @@
 
 Visual rules for this prototype. **Token values live in one place: the `:root` and `.dark` blocks of `apps/web/src/app/globals.css`.** This file records the decisions around them; it does not copy the values.
 
-The skeleton starts on shadcn's default neutral tokens and Geist. To give a prototype its own look:
-
-1. Edit the CSS variables in `apps/web/src/app/globals.css` (`--primary`, `--radius`, …).
-2. Change the font in `apps/web/src/app/layout.tsx` (`next/font`).
-3. Fill in the sections below, then open `/design-system` in the dev server to check every component.
-
 ## Overview
 
-<!-- The feel in two or three sentences (calm, dense, playful…), and the reference products. -->
+LSP MKS brand: warm cream background, deep red actions. Calm, data-dense, light theme only. The logo is `public/lsp-mks-logo.png`.
 
 ## Color
 
-<!-- What each semantic token is for (primary = main action only, destructive = irreversible, …). Use tokens, never raw hex, in components. -->
+- `primary` (red): the one main action of a block, and the active navigation item.
+- `secondary` / `accent` (soft rose): explanations, AI reasoning, selected states.
+- `success`, `warning`, `destructive`: eligibility, potential, delivery and campaign status. Always with a text label.
 
 ## Typography
 
-<!-- Fonts, the sizes in use (Tailwind's scale unless you add your own), and where each one goes. -->
+Geist, on Tailwind's scale: page titles from `PageHeader`, card titles from `Panel`, `text-sm` body, `text-xs` secondary.
 
 ## Components
 
-<!-- Rules per component: button variants and when to use them, badges per status, dialog vs. page, empty states. -->
+- Blocks are `Panel`; headline numbers are `Stat`; scores are `Meter`; lists are `Table`.
+- Filters use `NativeSelect`.
+- Anything that sends, assigns or deletes is confirmed (`ConfirmDialog`, or a review step).
 
 ## Do's and don'ts
 
-<!-- Short list of rules reviewers check. -->
+- Never send a message without showing its exact text first.
+- Never show CV text to marketing.
 
 ## Rules that always hold
 

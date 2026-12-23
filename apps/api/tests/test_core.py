@@ -197,10 +197,14 @@ async def tokens(sessions: async_sessionmaker) -> dict[str, str]:
         db.info["tenant_id"] = await make_tenant(db, "acme")
         people = {
             role: User(name=role, email=f"{role}@acme.test", role=role, password_hash="")
-            for role in ("admin", "member")
+            for role in ("admin", "certification")
         }
         people["suspended"] = User(
-            name="s", email="s@acme.test", role="member", status="suspended", password_hash=""
+            name="s",
+            email="s@acme.test",
+            role="certification",
+            status="suspended",
+            password_hash="",
         )
         db.add_all(people.values())
         await db.flush()
@@ -214,7 +218,9 @@ async def tokens(sessions: async_sessionmaker) -> dict[str, str]:
         )
         db.add(
             AuthSession(
-                token_hash=hash_token("t-expired"), user_id=people["member"].id, expires_at=now
+                token_hash=hash_token("t-expired"),
+                user_id=people["certification"].id,
+                expires_at=now,
             )
         )
         await db.commit()
@@ -238,14 +244,16 @@ def auth_app() -> FastAPI:
 
 async def test_current_user_reads_the_session_cookie(tokens: dict[str, str]) -> None:
     async with client(auth_app()) as http:
-        response = await http.get("/me", headers=session_cookie(tokens["member"]))
-        assert response.json() == {"role": "member", "tenant_bound": True, "w": []}
+        response = await http.get("/me", headers=session_cookie(tokens["certification"]))
+        assert response.json() == {"role": "certification", "tenant_bound": True, "w": []}
 
 
 async def test_a_stored_hash_is_not_a_valid_token(tokens: dict[str, str]) -> None:
     # What a leaked sessions table holds must not open a session.
     async with client(auth_app()) as http:
-        response = await http.get("/me", headers=session_cookie(hash_token(tokens["member"])))
+        response = await http.get(
+            "/me", headers=session_cookie(hash_token(tokens["certification"]))
+        )
         assert response.status_code == 401
 
 
@@ -271,6 +279,6 @@ async def test_admin_dependency(tokens: dict[str, str]) -> None:
     async with client(auth_app()) as http:
         allowed = await http.get("/admin-only", headers=session_cookie(tokens["admin"]))
         assert allowed.json() == {"role": "admin"}
-        denied = await http.get("/admin-only", headers=session_cookie(tokens["member"]))
+        denied = await http.get("/admin-only", headers=session_cookie(tokens["certification"]))
         assert denied.status_code == 403
         assert denied.json() == {"detail": "Anda tidak memiliki izin untuk aksi ini"}

@@ -1,6 +1,6 @@
-# Skeleton
+# LSP MKS · Certification Intelligence
 
-A starting point for fast prototypes: a Next.js web app and a FastAPI API on PostgreSQL. It is multi-tenant: one company is one tenant, signup creates it, and members join by invitation. It ships with auth, team management, an audit log and one example CRUD domain (`items`) to copy. The architecture comes from Teamku; the decisions are in [`docs/adr/`](docs/adr/).
+Screens certification candidates, recommends assessors, and turns eligible profiles into marketing conversations that a person approves before anything is sent. Multi-tenant: one company is one tenant. Product context is in [`PRODUCT.md`](PRODUCT.md), terms in [`GLOSSARY.md`](GLOSSARY.md).
 
 | Part | Stack |
 |---|---|
@@ -17,7 +17,7 @@ just setup   # .env, Postgres, dependencies, migrations, demo data
 just dev     # API on :8000 (reload), web on :3000
 ```
 
-Open http://localhost:3000. Demo accounts: `owner@demo.test`, `admin@demo.test` and `member@demo.test`, all with the password `Demo@123!`; the login page lists them in development.
+Open http://localhost:3000. Demo accounts: `owner@demo.test`, `admin@demo.test`, `certification@demo.test` and `marketing@demo.test`; the login page lists them in development. The demo company has 20 fictitious candidates, 8 assessors and 10 leads.
 
 Email is printed to the API log by default, including invite and password-reset links. API docs are at http://localhost:8000/docs.
 
@@ -33,18 +33,13 @@ If port 5432 is taken, change `POSTGRES_PORT` and the port in `APP_DATABASE_URL`
 | `just gen` | After an API change: dump `openapi.json` and regenerate the web client |
 | `just migrate` / `just revision "<message>"` | Apply migrations / autogenerate one |
 | `just seed` | Demo company into an empty database (refused in production) |
-| `just new-module <name>` | Copy the `items` example into a new domain, API and web |
 | `docker compose --profile full up --build` | The whole stack from the production images |
 
-## Start a prototype from this template
+## Behaviour worth knowing
 
-**[`docs/getting-started.md`](docs/getting-started.md) walks through all of this step by step:** setup, a first domain from scaffold to screen, removing the example, and troubleshooting. The short version:
-
-1. On GitHub choose **Use this template**, clone the new repo, then run `just setup`.
-2. Fill in `PRODUCT.md` (who, which flows, tone) and `GLOSSARY.md`.
-3. Give the prototype its look: change the tokens in `apps/web/src/app/globals.css` and the font in `layout.tsx`, then record the rules in `DESIGN.md`.
-4. Rename what users see: `metadata.title` in `apps/web/src/app/layout.tsx`, the brand in the shell, `title` in `apps/api/src/app/main.py`, and the seed company.
-5. Run `just new-module <domain>` for each real domain, then delete `items` from both apps once nothing needs the example. Deleting `items` also means a migration that drops its table.
+- **Scoring is deterministic** (`modules/candidates/rules.py`). `APP_OPENAI_API_KEY` is optional and only rewrites the explanation text; it never changes a score.
+- **Delivery is simulated.** No WhatsApp or email message leaves the app (`modules/messaging/provider.py`). A real provider needs an outbox, idempotency keys, consent controls and delivery receipts first.
+- **Demo tools** (reset data, simulated candidate replies) are on unless `APP_DEMO_MODE=false`, and always off when `APP_ENV=production`.
 
 ## Conventions
 

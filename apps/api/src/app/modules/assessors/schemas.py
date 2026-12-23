@@ -1,0 +1,94 @@
+import uuid
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+
+from app.modules.assessors.models import AssessorAvailability
+
+PHONE_PATTERN = r"^\+?[0-9 ()-]{8,25}$"
+
+
+class AssessorIn(BaseModel):
+    name: str = Field(min_length=2, max_length=160)
+    email: EmailStr
+    phone: str = Field(pattern=PHONE_PATTERN)
+    specialization: str = Field(min_length=2, max_length=300)
+    industry_expertise: str = Field(min_length=2, max_length=300)
+    certifications: str = Field(min_length=2, max_length=300)
+    years_experience: int = Field(ge=0, le=60)
+    location: str = Field(min_length=2, max_length=100)
+    availability: AssessorAvailability = "available"
+    max_candidates: int = Field(ge=1, le=1000)
+    active: bool = True
+
+    @field_validator("email")
+    @classmethod
+    def lower_email(cls, value: str) -> str:
+        return value.lower()
+
+    @field_validator("availability", mode="before")
+    @classmethod
+    def normalize_availability(cls, value: object) -> object:
+        # Spreadsheets say "Available" (or the Indonesian word), the API stores a code.
+        if not isinstance(value, str):
+            return value
+        text = value.strip().lower()
+        indonesian = {
+            "tersedia": "available",
+            "terbatas": "limited",
+            "tidak tersedia": "unavailable",
+        }
+        return indonesian.get(text, text)
+
+
+class AssessorOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    name: str
+    email: str
+    phone: str
+    specialization: str
+    industry_expertise: str
+    certifications: str
+    years_experience: int
+    location: str
+    availability: AssessorAvailability
+    max_candidates: int
+    current_candidates: int
+    active: bool
+
+
+class AssessorListOut(BaseModel):
+    items: list[AssessorOut]
+
+
+class AssessorImportOut(BaseModel):
+    """An uploaded file, ready for column mapping."""
+
+    id: uuid.UUID
+    headers: list[str]
+    preview: list[dict[str, str]]
+    row_count: int
+    fields: list[str]
+
+
+class ImportMappingIn(BaseModel):
+    # assessor field -> column heading in the file
+    mapping: dict[str, str]
+
+
+class ImportErrorOut(BaseModel):
+    row: int
+    message: str
+
+
+class ImportValidationOut(BaseModel):
+    rows_detected: int
+    valid_rows: int
+    invalid_rows: int
+    duplicates: int
+    errors: list[ImportErrorOut]
+
+
+class ImportResultOut(BaseModel):
+    imported: int

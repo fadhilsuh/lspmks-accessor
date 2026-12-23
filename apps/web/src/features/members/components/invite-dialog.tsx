@@ -29,7 +29,7 @@ const ALWAYS_SHOW_LINK = process.env.NODE_ENV === "development";
 export function InviteDialog({ actorRole, onClose }: { actorRole: UserRole; onClose: () => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<UserRole>("member");
+  const [role, setRole] = useState<UserRole>("certification");
   const invite = useCreateInvite();
   const ready = name.trim().length >= 2 && email.trim().length >= 5;
 

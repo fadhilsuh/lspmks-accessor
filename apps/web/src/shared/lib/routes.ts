@@ -1,5 +1,5 @@
 /** Where a signed-in user lands: after login, and when opening `/`. */
-export const HOME = "/items";
+export const HOME = "/dashboard";
 
 /**
  * Pages anyone may open. Every other page needs the session cookie (src/proxy.ts), so a new

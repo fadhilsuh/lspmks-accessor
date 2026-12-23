@@ -24,5 +24,5 @@ export function proxy(request: NextRequest) {
 // Don't rewrite /api here: Next would send the internal API URL to the browser in the
 // x-middleware-rewrite response header.
 export const config = {
-  matcher: ["/((?!api/|_next/static|_next/image|icon\\.svg|favicon\\.ico).*)"],
+  matcher: ["/((?!api/|_next/static|_next/image|icon\\.svg|favicon\\.ico|lsp-mks-logo\\.png).*)"],
 };

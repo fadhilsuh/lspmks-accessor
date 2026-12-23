@@ -7,7 +7,7 @@ import { Providers } from "./providers";
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "App",
+  title: "LSP MKS",
 };
 
 // Not Next's global LayoutProps: it only exists after `next dev`/`next build` generated .next/,

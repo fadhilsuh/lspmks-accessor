@@ -38,7 +38,7 @@ export async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
       credentials: "include",
       signal: init.signal || controller?.signal,
       headers: {
-        "Content-Type": "application/json",
+        ...(!(init.body instanceof FormData) && { "Content-Type": "application/json" }),
         ...(init.headers || {}),
       },
     });

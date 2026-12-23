@@ -11,7 +11,7 @@ from app.core.db import Base, one_of
 from app.core.tenancy import TenantScoped
 
 # `type` aliases become named enums in the OpenAPI spec (and in the generated web client).
-type UserRole = Literal["owner", "admin", "member"]
+type UserRole = Literal["owner", "admin", "certification", "marketing"]
 type UserStatus = Literal["active", "suspended"]
 
 

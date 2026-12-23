@@ -1,23 +1,29 @@
 # Product
 
-Fill this in when a prototype starts. Agents read it before writing copy or choosing what to build. Keep it short and concrete.
-
 ## Problem
 
-<!-- One paragraph: who has which problem today, and what it costs them. -->
+A professional certification body screens CVs, assigns assessors and follows up on further training by hand. It is slow, assessor load is uneven, and follow-up opportunities are lost.
 
 ## Users
 
-<!-- Each user type, what they come to do, and how often. Map them to roles (owner/admin/member) or add roles. -->
+| Role | Comes to |
+|---|---|
+| `certification` | Add candidates, review screening, assign assessors, hand eligible people to marketing. |
+| `marketing` | Work leads, reply to candidates, run campaigns. |
+| `owner`, `admin` | Everything, plus team management and demo reset. |
 
 ## Core flows
 
-<!-- The three to five flows the prototype must prove, in order of importance. -->
+1. Screen a candidate and explain the result.
+2. Recommend assessors and assign one within capacity.
+3. Score the lead and hand it to marketing.
+4. Review a message, approve it, track the reply.
+5. Import the assessor database from Excel or CSV.
 
 ## Tone
 
-<!-- How the UI speaks (UI copy is Indonesian): formal "Anda" or casual, short or explanatory. Two example sentences. -->
+Formal "Anda", short and explanatory. "Persetujuan manusia menjaga Anda tetap memegang kendali." "Tinjau sebelum mengirim."
 
 ## Out of scope
 
-<!-- What the prototype deliberately does not do, so nobody builds it. -->
+Real WhatsApp or email delivery, payments, candidate self-service, and CV file parsing (CV text is pasted).
