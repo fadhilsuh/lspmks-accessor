@@ -1,12 +1,11 @@
 "use client";
 
-import { MessageCircle, Plus } from "lucide-react";
-import Link from "next/link";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { leadStatusLabels } from "@/features/leads/types";
 import { errorMessage } from "@/shared/api/client";
-import { useGetMe, useHandoffLead } from "@/shared/api/generated";
+import { useHandoffLead } from "@/shared/api/generated";
 import type { CandidateOut } from "@/shared/api/generated/model";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -18,7 +17,6 @@ import { LeadDialog } from "./lead-dialog";
 export function LeadPanel({ candidate }: { candidate: CandidateOut }) {
   const [creating, setCreating] = useState(false);
   const handoff = useHandoffLead();
-  const role = useGetMe().data?.user.role;
   const score = candidate.lead_score;
   const lead = candidate.lead;
   if (!score) return null;
@@ -76,14 +74,6 @@ export function LeadPanel({ candidate }: { candidate: CandidateOut }) {
           }
         >
           Teruskan ke marketing
-        </Button>
-      )}
-      {lead && role !== "certification" && (
-        <Button variant="outline" asChild>
-          <Link href={`/leads?lead=${lead.id}`}>
-            <MessageCircle aria-hidden />
-            Hubungi kandidat
-          </Link>
         </Button>
       )}
       <p className="text-xs text-muted-foreground">
