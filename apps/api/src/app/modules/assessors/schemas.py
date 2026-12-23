@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from pydantic_core import PydanticCustomError
 
 from app.modules.assessors.models import AssessorAvailability
+from app.modules.cvs.schemas import CvFileOut
 
 PHONE_PATTERN = r"^\+?[0-9 ()-]{8,25}$"
 CAPACITY_RANGE = "Kapasitas maksimum harus antara 1 dan 1000"
@@ -82,6 +83,14 @@ class AssessorOut(BaseModel):
 
 class AssessorListOut(BaseModel):
     items: list[AssessorOut]
+
+
+class AssessorFromCvOut(BaseModel):
+    """An assessor created from a CV file, plus the stored CV and extraction engine."""
+
+    assessor: AssessorOut
+    cv: CvFileOut
+    extraction_engine: str
 
 
 class AssessorImportOut(BaseModel):

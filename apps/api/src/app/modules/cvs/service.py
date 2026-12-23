@@ -1,5 +1,6 @@
 import uuid
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
+from typing import Any
 
 import anyio
 from fastapi import HTTPException
@@ -7,7 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.identity import User
-from app.modules.cvs import rules
+from app.core.settings import settings
+from app.modules.cvs import ai, profile, rules
 from app.modules.cvs.models import CvFile, CvOwnerKind
 from app.modules.cvs.schemas import CvExtractionOut, CvFileOut
 
@@ -27,6 +29,29 @@ async def extract_upload(filename: str, data: bytes) -> tuple[str, str]:
 async def extraction_out(filename: str, data: bytes) -> CvExtractionOut:
     _, text = await extract_upload(filename, data)
     return CvExtractionOut(filename=filename, size_bytes=len(data), text=text)
+
+
+async def candidate_profile(filename: str, text: str) -> tuple[dict[str, Any], str]:
+    """Normalized candidate fields and the engine that produced them."""
+    return await _profile(filename, text, ai.candidate_profile, profile.normalize_candidate)
+
+
+async def assessor_profile(filename: str, text: str) -> tuple[dict[str, Any], str]:
+    """Normalized assessor fields and the engine that produced them."""
+    return await _profile(filename, text, ai.assessor_profile, profile.normalize_assessor)
+
+
+async def _profile(
+    filename: str,
+    text: str,
+    extract: Callable[[str, str], Awaitable[dict[str, Any] | None]],
+    normalize: Callable[[dict[str, Any], str, str], dict[str, Any]],
+) -> tuple[dict[str, Any], str]:
+    judged = await extract(filename, text)
+    if judged is None:
+        engine = ai.FALLBACK if settings.openai_api_key else ai.DETERMINISTIC
+        return normalize({}, filename, text), engine
+    return normalize(judged, filename, text), ai.ASSISTED
 
 
 async def get_file(db: AsyncSession, owner_kind: CvOwnerKind, owner_id: uuid.UUID) -> CvFile | None:

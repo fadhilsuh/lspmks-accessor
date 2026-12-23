@@ -13,6 +13,7 @@ from app.modules.candidates.models import Certification
 from app.modules.candidates.schemas import (
     AssessorDetailOut,
     AssignmentIn,
+    CandidateFromCvOut,
     CandidateIn,
     CandidateListOut,
     CandidateOut,
@@ -35,6 +36,14 @@ async def list_candidates(db: DB, _: CertificationUser) -> CandidateListOut:
 @router.post("/candidates", status_code=201)
 async def create_candidate(db: DB, _: CertificationUser, payload: CandidateIn) -> CandidateOut:
     return await service.create_candidate(db, payload)
+
+
+@router.post("/candidates/from-cv", status_code=201)
+async def create_candidate_from_cv(
+    db: DB, user: CertificationUser, file: Annotated[UploadFile, File()]
+) -> CandidateFromCvOut:
+    data = await file.read(cv_rules.MAX_BYTES + 1)
+    return await service.create_candidate_from_cv(db, user, file.filename or "cv.txt", data)
 
 
 @router.get("/candidates/{candidate_id}")

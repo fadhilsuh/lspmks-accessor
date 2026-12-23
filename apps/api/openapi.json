@@ -75,6 +75,47 @@
         }
       }
     },
+    "/api/v1/assessors/from-cv": {
+      "post": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Create Assessor From Cv",
+        "operationId": "create_assessor_from_cv",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_assessor_from_cv"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessorFromCvOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/assessor-template": {
       "get": {
         "tags": [
@@ -985,6 +1026,47 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CandidateOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/from-cv": {
+      "post": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Create Candidate From Cv",
+        "operationId": "create_candidate_from_cv",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_candidate_from_cv"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateFromCvOut"
                 }
               }
             }
@@ -3088,6 +3170,28 @@
         ],
         "title": "AssessorDetailOut"
       },
+      "AssessorFromCvOut": {
+        "properties": {
+          "assessor": {
+            "$ref": "#/components/schemas/AssessorOut"
+          },
+          "cv": {
+            "$ref": "#/components/schemas/CvFileOut"
+          },
+          "extraction_engine": {
+            "type": "string",
+            "title": "Extraction Engine"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessor",
+          "cv",
+          "extraction_engine"
+        ],
+        "title": "AssessorFromCvOut",
+        "description": "An assessor created from a CV file, plus the stored CV and extraction engine."
+      },
       "AssessorImportOut": {
         "properties": {
           "id": {
@@ -3505,6 +3609,20 @@
         ],
         "title": "Body_create_assessor_cv"
       },
+      "Body_create_assessor_from_cv": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_assessor_from_cv"
+      },
       "Body_create_assessor_import": {
         "properties": {
           "file": {
@@ -3532,6 +3650,20 @@
           "file"
         ],
         "title": "Body_create_candidate_cv"
+      },
+      "Body_create_candidate_from_cv": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_candidate_from_cv"
       },
       "Body_create_cv_extraction": {
         "properties": {
@@ -3634,6 +3766,24 @@
           "completed",
           "failed"
         ]
+      },
+      "CandidateFromCvOut": {
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/CandidateOut"
+          },
+          "extraction_engine": {
+            "type": "string",
+            "title": "Extraction Engine"
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate",
+          "extraction_engine"
+        ],
+        "title": "CandidateFromCvOut",
+        "description": "A candidate created from a CV file, plus the engine that read the profile."
       },
       "CandidateIn": {
         "properties": {

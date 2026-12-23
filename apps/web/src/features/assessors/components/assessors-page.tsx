@@ -104,7 +104,7 @@ export function AssessorsPage() {
                 description={
                   filtered
                     ? "Ubah filter untuk melihat asesor lain."
-                    : "Tambah satu asesor atau impor file Excel / CSV."
+                    : "Unggah CV, tambah satu asesor, atau impor file Excel / CSV."
                 }
                 action={
                   filtered ? undefined : (
