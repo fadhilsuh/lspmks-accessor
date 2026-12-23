@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   ContactRound,
   History,
   LayoutDashboard,
@@ -23,6 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/activity", label: "Aktivitas", icon: History, roles: EVERYONE },
   { href: "/members", label: "Anggota", icon: UserCog, roles: EVERYONE },
   { href: "/settings", label: "Pengaturan", icon: Settings, roles: EVERYONE },
+  { href: "/guide", label: "Panduan", icon: BookOpen, roles: EVERYONE },
 ];
 
 /** Hides what the API would refuse with 403. */
