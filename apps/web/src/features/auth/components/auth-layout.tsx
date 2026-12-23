@@ -1,4 +1,5 @@
 import { ArrowLeft, Loader2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
@@ -19,6 +20,19 @@ export function AuthLayout({
   return (
     <main className="flex min-h-dvh justify-center bg-muted/40 px-4 py-10 sm:items-center">
       <div className="flex w-full max-w-sm flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <Image
+            src="/lsp-mks-logo.png"
+            alt="LSP MKS"
+            width={161}
+            height={86}
+            unoptimized
+            className="mix-blend-multiply"
+          />
+          <p className="text-sm text-muted-foreground">
+            Dari penyaringan CV hingga keterlibatan yang cerdas.
+          </p>
+        </div>
         {back && <BackToLogin className="self-start" />}
         <div className="flex flex-col gap-1.5">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>

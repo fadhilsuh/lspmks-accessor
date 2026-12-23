@@ -16,6 +16,15 @@ class Settings(BaseSettings):
     mail_provider: Literal["console", "resend"] = "console"
     resend_api_key: SecretStr | None = None
     mail_from: str | None = None
+    # Demo tools (reset, simulated replies). Never available in production.
+    demo_mode: bool = True
+    # Optional: rewrites the screening explanation; scoring stays deterministic.
+    openai_api_key: SecretStr | None = None
+    openai_model: str = "gpt-4.1-mini"
+
+    @property
+    def demo_enabled(self) -> bool:
+        return self.demo_mode and self.env != "production"
 
     @model_validator(mode="after")
     def check_mail(self) -> Settings:

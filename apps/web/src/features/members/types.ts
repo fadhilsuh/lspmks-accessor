@@ -3,7 +3,8 @@ import type { UserRole, UserStatus } from "@/shared/api/generated/model";
 export const roleLabels: Record<UserRole, string> = {
   owner: "Owner",
   admin: "Admin",
-  member: "Anggota",
+  certification: "Tim Sertifikasi",
+  marketing: "Marketing",
 };
 
 export const userStatusLabels: Record<UserStatus, string> = {

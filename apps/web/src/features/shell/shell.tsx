@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -10,7 +11,7 @@ import { cn } from "@/shared/lib/cn";
 import { HOME } from "@/shared/lib/routes";
 import { Button } from "@/shared/ui/button";
 import { AccountMenu } from "./components/account-menu";
-import { activeItem, NAV_ITEMS } from "./nav";
+import { activeItem, navFor } from "./nav";
 import { useLogout } from "./use-logout";
 
 /** Sidebar on desktop (lg+); top bar + bottom tab bar on smaller screens. */
@@ -41,18 +42,23 @@ export function Shell({ children }: { children: ReactNode }) {
       <FullScreenStatus message="Memuat workspace…" />
     );
 
+  const items = navFor(me.data.user.role);
+
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 border-r bg-sidebar p-4 text-sidebar-foreground lg:flex">
         <Link
           href={HOME}
-          className="truncate rounded-md px-2 text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-md px-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          {me.data.tenant.name}
+          <Image src="/lsp-mks-logo.png" alt="LSP MKS" width={136} height={73} unoptimized />
+          <span className="block truncate text-xs text-muted-foreground">
+            {me.data.tenant.name}
+          </span>
         </Link>
         <nav aria-label="Navigasi utama">
           <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -80,7 +86,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <p className="truncate font-semibold">{current?.label ?? me.data.tenant.name}</p>
           <AccountMenu me={me.data} onLogout={logout} compact />
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:py-10">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:py-10">
           {children}
         </main>
       </div>
@@ -89,9 +95,9 @@ export function Shell({ children }: { children: ReactNode }) {
         aria-label="Navigasi utama"
         className="fixed inset-x-0 bottom-0 z-30 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="flex h-16">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.href} className="flex flex-1">
+        <ul className="flex h-16 overflow-x-auto">
+          {items.map((item) => (
+            <li key={item.href} className="flex min-w-20 flex-1">
               <Link
                 href={item.href}
                 aria-current={item === current ? "page" : undefined}

@@ -43,7 +43,7 @@ async def test_seed_if_empty_skips_a_seeded_database(db) -> None:
 
 
 async def test_cleanup_deletes_only_expired_sessions(db, login_headers) -> None:
-    await login_headers("member@demo.test")
+    await login_headers("certification@demo.test")
     assert await cleanup(datetime.now(UTC)) is True
     assert await count(db, AuthSession) == 1
     assert await cleanup(datetime.now(UTC) + timedelta(hours=13)) is True

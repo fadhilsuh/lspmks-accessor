@@ -14,21 +14,15 @@ from app.core import db as core_db
 from app.core.identity import Tenant, User
 from app.core.security import hash_password
 from app.core.settings import settings
-from app.modules.items.models import Item
+from app.modules.demo.service import seed_business_data
 
 DEMO_PASSWORD = "Demo@123!"  # noqa: S105 - public demo password, never seeded in production
 # (name, email, role)
 PEOPLE = [
     ("Olivia Owner", "owner@demo.test", "owner"),
-    ("Adi Admin", "admin@demo.test", "admin"),
-    ("Maya Member", "member@demo.test", "member"),
-]
-# (title, status, creator email)
-ITEMS = [
-    ("Siapkan presentasi klien", "doing", "owner@demo.test"),
-    ("Rapikan daftar kontak", "todo", "admin@demo.test"),
-    ("Kirim proposal", "done", "member@demo.test"),
-    ("Tinjau anggaran Q4", "todo", "member@demo.test"),
+    ("Alex Morgan", "admin@demo.test", "admin"),
+    ("Sari Wijaya", "certification@demo.test", "certification"),
+    ("Rani Putri", "marketing@demo.test", "marketing"),
 ]
 
 _password_hash: str | None = None
@@ -44,7 +38,7 @@ async def demo_password_hash() -> str:
 
 async def seed_demo(session: AsyncSession) -> Tenant:
     """Insert the demo company and bind its tenant to ``session``; the caller commits."""
-    tenant = Tenant(name="PT Contoh Demo")
+    tenant = Tenant(name="LSP MKS")
     session.add(tenant)
     await session.flush()
     session.info["tenant_id"] = tenant.id
@@ -55,11 +49,7 @@ async def seed_demo(session: AsyncSession) -> Tenant:
     }
     session.add_all(users.values())
     await session.flush()
-    session.add_all(
-        Item(title=title, status=status, created_by=users[email].id)
-        for title, status, email in ITEMS
-    )
-    await session.flush()
+    await seed_business_data(session)
     return tenant
 
 

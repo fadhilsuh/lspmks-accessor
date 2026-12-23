@@ -5,7 +5,8 @@ const DEMO_PASSWORD = "Demo@123!";
 const ACCOUNTS = [
   { label: "Owner", email: "owner@demo.test" },
   { label: "Admin", email: "admin@demo.test" },
-  { label: "Member", email: "member@demo.test" },
+  { label: "Tim Sertifikasi", email: "certification@demo.test" },
+  { label: "Marketing", email: "marketing@demo.test" },
 ];
 
 export const showDemoAccounts = process.env.NODE_ENV === "development";

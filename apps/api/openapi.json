@@ -1,10 +1,306 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "App API",
+    "title": "LSP MKS API",
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/assessors": {
+      "get": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "List Assessors",
+        "operationId": "list_assessors",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessorListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assessor-template": {
+      "get": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Get Assessor Template",
+        "operationId": "get_assessor_template",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assessor-imports": {
+      "post": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Create Assessor Import",
+        "operationId": "create_assessor_import",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_assessor_import"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessorImportOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assessor-imports/{import_id}/validate": {
+      "post": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Validate Assessor Import",
+        "operationId": "validate_assessor_import",
+        "parameters": [
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Import Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportMappingIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportValidationOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/assessor-imports/{import_id}/confirm": {
+      "post": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Confirm Assessor Import",
+        "operationId": "confirm_assessor_import",
+        "parameters": [
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Import Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportMappingIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResultOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/assessors/{assessor_id}": {
+      "patch": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Update Assessor",
+        "operationId": "update_assessor",
+        "parameters": [
+          {
+            "name": "assessor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessor Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessorIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessorOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Get Assessor",
+        "operationId": "get_assessor",
+        "parameters": [
+          {
+            "name": "assessor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessor Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessorDetailOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
     "/api/v1/audit-logs": {
       "get": {
         "tags": [
@@ -426,44 +722,92 @@
         }
       }
     },
-    "/api/v1/items": {
+    "/api/v1/candidates": {
       "get": {
         "tags": [
-          "items"
+          "candidates"
         ],
-        "summary": "List Items",
-        "operationId": "list_items",
-        "parameters": [
-          {
-            "name": "search",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
+        "summary": "List Candidates",
+        "operationId": "list_candidates",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateListOut"
                 }
-              ],
-              "title": "Search"
+              }
             }
           },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/ItemStatus"
-                },
-                {
-                  "type": "null"
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
                 }
-              ],
-              "title": "Status"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Create Candidate",
+        "operationId": "create_candidate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CandidateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}": {
+      "get": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Get Candidate",
+        "operationId": "get_candidate",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
             }
           }
         ],
@@ -473,46 +817,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemListOut"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            },
-            "description": "Client Error"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "items"
-        ],
-        "summary": "Create Item",
-        "operationId": "create_item",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ItemIn"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/CandidateOut"
                 }
               }
             }
@@ -530,22 +835,22 @@
         }
       }
     },
-    "/api/v1/items/{item_id}": {
-      "get": {
+    "/api/v1/candidates/{candidate_id}/screen": {
+      "post": {
         "tags": [
-          "items"
+          "candidates"
         ],
-        "summary": "Get Item",
-        "operationId": "get_item",
+        "summary": "Screen Candidate",
+        "operationId": "screen_candidate",
         "parameters": [
           {
-            "name": "item_id",
+            "name": "candidate_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Item Id"
+              "title": "Candidate Id"
             }
           }
         ],
@@ -555,7 +860,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/CandidateOut"
                 }
               }
             }
@@ -571,22 +876,67 @@
             "description": "Client Error"
           }
         }
-      },
-      "patch": {
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/match": {
+      "post": {
         "tags": [
-          "items"
+          "candidates"
         ],
-        "summary": "Update Item",
-        "operationId": "update_item",
+        "summary": "Match Candidate",
+        "operationId": "match_candidate",
         "parameters": [
           {
-            "name": "item_id",
+            "name": "candidate_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Item Id"
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/assign": {
+      "post": {
+        "tags": [
+          "candidates"
+        ],
+        "summary": "Assign Assessor",
+        "operationId": "assign_assessor",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
             }
           }
         ],
@@ -595,7 +945,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ItemUpdateIn"
+                "$ref": "#/components/schemas/AssignmentIn"
               }
             }
           }
@@ -606,7 +956,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/CandidateOut"
                 }
               }
             }
@@ -622,28 +972,443 @@
             "description": "Client Error"
           }
         }
-      },
-      "delete": {
+      }
+    },
+    "/api/v1/matching": {
+      "get": {
         "tags": [
-          "items"
+          "candidates"
         ],
-        "summary": "Delete Item",
-        "operationId": "delete_item",
+        "summary": "List Matching",
+        "operationId": "list_matching",
         "parameters": [
           {
-            "name": "item_id",
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "certification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Certification"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Certification"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "availability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AssessorAvailability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Availability"
+            }
+          },
+          {
+            "name": "minimum_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "default": 0,
+              "title": "Minimum Score"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchingListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Dashboard",
+        "operationId": "get_dashboard",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/activity": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "List Activity",
+        "operationId": "list_activity",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspace": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Workspace",
+        "operationId": "get_workspace",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/demo/reset": {
+      "post": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Reset Demo",
+        "operationId": "reset_demo",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoResetOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads": {
+      "get": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "List Leads",
+        "operationId": "list_leads",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "Create Lead",
+        "operationId": "create_lead",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads/{lead_id}": {
+      "patch": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "Update Lead",
+        "operationId": "update_lead",
+        "parameters": [
+          {
+            "name": "lead_id",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid",
-              "title": "Item Id"
+              "title": "Lead Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadUpdateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/lead-preview": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "Preview Lead",
+        "operationId": "preview_lead",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
             }
           }
         ],
         "responses": {
-          "204": {
-            "description": "Successful Response"
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadSuggestionOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{candidate_id}/handoff": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "Handoff Lead",
+        "operationId": "handoff_lead",
+        "parameters": [
+          {
+            "name": "candidate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Candidate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadOut"
+                }
+              }
+            }
           },
           "4XX": {
             "content": {
@@ -782,6 +1547,508 @@
           }
         }
       }
+    },
+    "/api/v1/message-actions": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Create Message Action",
+        "operationId": "create_message_action",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/message-actions/{action_id}/approve": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Approve Message Action",
+        "operationId": "approve_message_action",
+        "parameters": [
+          {
+            "name": "action_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Action Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/communications": {
+      "get": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "List Communications",
+        "operationId": "list_communications",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunicationListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaigns/preview": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Preview Campaign",
+        "operationId": "preview_campaign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudienceOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaigns": {
+      "get": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "List Campaigns",
+        "operationId": "list_campaigns",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Create Campaign",
+        "operationId": "create_campaign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaigns/{campaign_id}/send": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Send Campaign",
+        "operationId": "send_campaign",
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/inbox": {
+      "get": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "List Conversations",
+        "operationId": "list_conversations",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationListOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inbox/{lead_id}/messages": {
+      "get": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "List Thread Messages",
+        "operationId": "list_thread_messages",
+        "parameters": [
+          {
+            "name": "lead_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Lead Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreadOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/inbox/{lead_id}/read": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Mark Conversation Read",
+        "operationId": "mark_conversation_read",
+        "parameters": [
+          {
+            "name": "lead_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Lead Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InboxReadIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxReadOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/inbox/{lead_id}/simulate-reply": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Simulate Reply",
+        "operationId": "simulate_reply",
+        "parameters": [
+          {
+            "name": "lead_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Lead Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InboxMessageIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncomingOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/inbox/{lead_id}/reply": {
+      "post": {
+        "tags": [
+          "messaging"
+        ],
+        "summary": "Send Reply",
+        "operationId": "send_reply",
+        "parameters": [
+          {
+            "name": "lead_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Lead Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InboxMessageIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -820,6 +2087,687 @@
           "password"
         ],
         "title": "AcceptInviteIn"
+      },
+      "ActionIn": {
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lead Id"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 10,
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lead_id",
+          "channel",
+          "message"
+        ],
+        "title": "ActionIn"
+      },
+      "ActionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "lead_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lead Id"
+          },
+          "campaign_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campaign Id"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "recipient": {
+            "type": "string",
+            "title": "Recipient"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ActionState"
+          },
+          "approved_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved By"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "candidate_id",
+          "lead_id",
+          "campaign_id",
+          "channel",
+          "recipient",
+          "message",
+          "state",
+          "approved_by",
+          "error"
+        ],
+        "title": "ActionOut"
+      },
+      "ActionState": {
+        "type": "string",
+        "enum": [
+          "proposed",
+          "approved",
+          "executing",
+          "completed",
+          "failed"
+        ]
+      },
+      "ActivityAction": {
+        "type": "string",
+        "enum": [
+          "cv_screened",
+          "eligible",
+          "not_eligible",
+          "assessor_matched",
+          "no_assessor_capacity",
+          "assessor_assigned",
+          "assessor_updated",
+          "assessors_imported",
+          "lead_generated",
+          "lead_updated",
+          "sent_to_marketing",
+          "message_proposed",
+          "message_approved",
+          "message_failed",
+          "whatsapp_sent",
+          "email_sent",
+          "campaign_proposed",
+          "reply_received"
+        ]
+      },
+      "ActivityEntryOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "candidate_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Id"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActivityAction"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ActivitySource"
+          },
+          "actor_name": {
+            "type": "string",
+            "title": "Actor Name"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "candidate_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "candidate_id",
+          "action",
+          "source",
+          "actor_name",
+          "status",
+          "details",
+          "created_at",
+          "candidate_name"
+        ],
+        "title": "ActivityEntryOut"
+      },
+      "ActivityListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityEntryOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ActivityListOut"
+      },
+      "ActivityOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "candidate_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Id"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActivityAction"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ActivitySource"
+          },
+          "actor_name": {
+            "type": "string",
+            "title": "Actor Name"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "candidate_id",
+          "action",
+          "source",
+          "actor_name",
+          "status",
+          "details",
+          "created_at"
+        ],
+        "title": "ActivityOut"
+      },
+      "ActivitySource": {
+        "type": "string",
+        "enum": [
+          "ai",
+          "user",
+          "marketing",
+          "system"
+        ]
+      },
+      "ActivityStatus": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "proposed",
+          "approved",
+          "delivered",
+          "failed"
+        ]
+      },
+      "AssessorAvailability": {
+        "type": "string",
+        "enum": [
+          "available",
+          "limited",
+          "unavailable"
+        ]
+      },
+      "AssessorDetailOut": {
+        "properties": {
+          "assessor": {
+            "$ref": "#/components/schemas/AssessorOut"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/AssignedCandidateOut"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "statistics": {
+            "$ref": "#/components/schemas/AssessorStatisticsOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessor",
+          "candidates",
+          "statistics"
+        ],
+        "title": "AssessorDetailOut"
+      },
+      "AssessorImportOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "headers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Headers"
+          },
+          "preview": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Preview"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count"
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "headers",
+          "preview",
+          "row_count",
+          "fields"
+        ],
+        "title": "AssessorImportOut",
+        "description": "An uploaded file, ready for column mapping."
+      },
+      "AssessorIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+?[0-9 ()-]{8,25}$",
+            "title": "Phone"
+          },
+          "specialization": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 2,
+            "title": "Specialization"
+          },
+          "industry_expertise": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 2,
+            "title": "Industry Expertise"
+          },
+          "certifications": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 2,
+            "title": "Certifications"
+          },
+          "years_experience": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Years Experience"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Location"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/AssessorAvailability",
+            "default": "available"
+          },
+          "max_candidates": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Max Candidates"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "phone",
+          "specialization",
+          "industry_expertise",
+          "certifications",
+          "years_experience",
+          "location",
+          "max_candidates"
+        ],
+        "title": "AssessorIn"
+      },
+      "AssessorListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AssessorOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "AssessorListOut"
+      },
+      "AssessorOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "specialization": {
+            "type": "string",
+            "title": "Specialization"
+          },
+          "industry_expertise": {
+            "type": "string",
+            "title": "Industry Expertise"
+          },
+          "certifications": {
+            "type": "string",
+            "title": "Certifications"
+          },
+          "years_experience": {
+            "type": "integer",
+            "title": "Years Experience"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/AssessorAvailability"
+          },
+          "max_candidates": {
+            "type": "integer",
+            "title": "Max Candidates"
+          },
+          "current_candidates": {
+            "type": "integer",
+            "title": "Current Candidates"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "phone",
+          "specialization",
+          "industry_expertise",
+          "certifications",
+          "years_experience",
+          "location",
+          "availability",
+          "max_candidates",
+          "current_candidates",
+          "active"
+        ],
+        "title": "AssessorOut"
+      },
+      "AssessorStatisticsOut": {
+        "properties": {
+          "matched": {
+            "type": "integer",
+            "title": "Matched"
+          },
+          "average": {
+            "type": "integer",
+            "title": "Average"
+          },
+          "top_industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Industry"
+          },
+          "top_certification": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Certification"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matched",
+          "average",
+          "top_industry",
+          "top_certification"
+        ],
+        "title": "AssessorStatisticsOut"
+      },
+      "AssignedCandidateOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "certification_selected": {
+            "$ref": "#/components/schemas/Certification"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "company",
+          "certification_selected"
+        ],
+        "title": "AssignedCandidateOut"
+      },
+      "AssignmentIn": {
+        "properties": {
+          "assessor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessor Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessor_id"
+        ],
+        "title": "AssignmentIn"
+      },
+      "AudienceFilterIn": {
+        "properties": {
+          "potential": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadPotential"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Certification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          }
+        },
+        "type": "object",
+        "title": "AudienceFilterIn"
+      },
+      "AudienceOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecipientOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "AudienceOut"
       },
       "AuditLogListOut": {
         "properties": {
@@ -873,6 +2821,346 @@
         ],
         "title": "AuditLogOut"
       },
+      "Body_create_assessor_import": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_assessor_import"
+      },
+      "CampaignIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Name"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel",
+            "default": "whatsapp"
+          },
+          "audience_filter": {
+            "$ref": "#/components/schemas/AudienceFilterIn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "audience_filter"
+        ],
+        "title": "CampaignIn"
+      },
+      "CampaignListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CampaignOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "CampaignListOut"
+      },
+      "CampaignOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CampaignStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionOut"
+            },
+            "type": "array",
+            "title": "Actions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "channel",
+          "status",
+          "created_at",
+          "actions"
+        ],
+        "title": "CampaignOut"
+      },
+      "CampaignStatus": {
+        "type": "string",
+        "enum": [
+          "proposed",
+          "completed",
+          "failed"
+        ]
+      },
+      "CandidateIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+?[0-9 ()-]{8,25}$",
+            "title": "Phone"
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Company"
+          },
+          "position": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Position"
+          },
+          "industry": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Industry"
+          },
+          "years_experience": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Years Experience"
+          },
+          "education": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Education"
+          },
+          "certification_selected": {
+            "$ref": "#/components/schemas/Certification"
+          },
+          "cv_text": {
+            "type": "string",
+            "maxLength": 50000,
+            "minLength": 20,
+            "title": "Cv Text"
+          },
+          "previous_training": {
+            "type": "boolean",
+            "title": "Previous Training",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "phone",
+          "company",
+          "position",
+          "industry",
+          "years_experience",
+          "education",
+          "certification_selected",
+          "cv_text"
+        ],
+        "title": "CandidateIn"
+      },
+      "CandidateListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "CandidateListOut"
+      },
+      "CandidateOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "position": {
+            "type": "string",
+            "title": "Position"
+          },
+          "industry": {
+            "type": "string",
+            "title": "Industry"
+          },
+          "years_experience": {
+            "type": "integer",
+            "title": "Years Experience"
+          },
+          "education": {
+            "type": "string",
+            "title": "Education"
+          },
+          "certification_selected": {
+            "$ref": "#/components/schemas/Certification"
+          },
+          "previous_training": {
+            "type": "boolean",
+            "title": "Previous Training"
+          },
+          "cv_text": {
+            "type": "string",
+            "title": "Cv Text"
+          },
+          "screening_status": {
+            "$ref": "#/components/schemas/ScreeningStatus"
+          },
+          "screening_score": {
+            "type": "integer",
+            "title": "Screening Score"
+          },
+          "screening": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScreeningOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lead_score": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadScoreOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/MatchOut"
+            },
+            "type": "array",
+            "title": "Matches"
+          },
+          "assessor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssessorOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lead": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadRecordOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "phone",
+          "company",
+          "position",
+          "industry",
+          "years_experience",
+          "education",
+          "certification_selected",
+          "previous_training",
+          "cv_text",
+          "screening_status",
+          "screening_score",
+          "screening",
+          "lead_score",
+          "engine",
+          "matches",
+          "assessor",
+          "lead"
+        ],
+        "title": "CandidateOut"
+      },
+      "Certification": {
+        "type": "string",
+        "enum": [
+          "CRMO",
+          "CRMP",
+          "CRMA",
+          "Enterprise Risk Management",
+          "Operational Risk Management"
+        ]
+      },
       "ChangePasswordIn": {
         "properties": {
           "current_password": {
@@ -894,6 +3182,269 @@
           "new_password"
         ],
         "title": "ChangePasswordIn"
+      },
+      "Channel": {
+        "type": "string",
+        "enum": [
+          "whatsapp",
+          "email"
+        ]
+      },
+      "CommunicationListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CommunicationOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "CommunicationListOut"
+      },
+      "CommunicationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "lead_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lead Id"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "recipient": {
+            "type": "string",
+            "title": "Recipient"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeliveryStatus"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sent At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "lead_id",
+          "channel",
+          "recipient",
+          "message",
+          "provider",
+          "status",
+          "sent_at"
+        ],
+        "title": "CommunicationOut"
+      },
+      "ConversationListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "demo_mode": {
+            "type": "boolean",
+            "title": "Demo Mode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "demo_mode"
+        ],
+        "title": "ConversationListOut"
+      },
+      "ConversationOut": {
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lead Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LeadStatus"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "program": {
+            "type": "string",
+            "title": "Program"
+          },
+          "unread": {
+            "type": "integer",
+            "title": "Unread"
+          },
+          "has_replied": {
+            "type": "boolean",
+            "title": "Has Replied"
+          },
+          "last_message": {
+            "type": "string",
+            "title": "Last Message"
+          },
+          "last_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last At"
+          },
+          "last_channel": {
+            "$ref": "#/components/schemas/Channel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lead_id",
+          "name",
+          "company",
+          "status",
+          "email",
+          "phone",
+          "program",
+          "unread",
+          "has_replied",
+          "last_message",
+          "last_at",
+          "last_channel"
+        ],
+        "title": "ConversationOut"
+      },
+      "DashboardInsightsOut": {
+        "properties": {
+          "high_potential": {
+            "type": "integer",
+            "title": "High Potential"
+          },
+          "awaiting_assessor": {
+            "type": "integer",
+            "title": "Awaiting Assessor"
+          },
+          "ready_for_follow_up": {
+            "type": "integer",
+            "title": "Ready For Follow Up"
+          }
+        },
+        "type": "object",
+        "required": [
+          "high_potential",
+          "awaiting_assessor",
+          "ready_for_follow_up"
+        ],
+        "title": "DashboardInsightsOut"
+      },
+      "DashboardMetricsOut": {
+        "properties": {
+          "screened": {
+            "type": "integer",
+            "title": "Screened"
+          },
+          "eligible": {
+            "type": "integer",
+            "title": "Eligible"
+          },
+          "matched": {
+            "type": "integer",
+            "title": "Matched"
+          },
+          "leads": {
+            "type": "integer",
+            "title": "Leads"
+          },
+          "whatsapp": {
+            "type": "integer",
+            "title": "Whatsapp"
+          },
+          "contacted": {
+            "type": "integer",
+            "title": "Contacted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screened",
+          "eligible",
+          "matched",
+          "leads",
+          "whatsapp",
+          "contacted"
+        ],
+        "title": "DashboardMetricsOut"
+      },
+      "DashboardOut": {
+        "properties": {
+          "metrics": {
+            "$ref": "#/components/schemas/DashboardMetricsOut"
+          },
+          "insights": {
+            "$ref": "#/components/schemas/DashboardInsightsOut"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOut"
+            },
+            "type": "array",
+            "title": "Recent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metrics",
+          "insights",
+          "recent"
+        ],
+        "title": "DashboardOut"
+      },
+      "DeliveryStatus": {
+        "type": "string",
+        "const": "delivered"
+      },
+      "DemoResetOut": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "title": "DemoResetOut"
       },
       "ErrorOut": {
         "properties": {
@@ -967,6 +3518,172 @@
         ],
         "title": "ForgotPasswordIn"
       },
+      "ImportErrorOut": {
+        "properties": {
+          "row": {
+            "type": "integer",
+            "title": "Row"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "row",
+          "message"
+        ],
+        "title": "ImportErrorOut"
+      },
+      "ImportMappingIn": {
+        "properties": {
+          "mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Mapping"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping"
+        ],
+        "title": "ImportMappingIn"
+      },
+      "ImportResultOut": {
+        "properties": {
+          "imported": {
+            "type": "integer",
+            "title": "Imported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "imported"
+        ],
+        "title": "ImportResultOut"
+      },
+      "ImportValidationOut": {
+        "properties": {
+          "rows_detected": {
+            "type": "integer",
+            "title": "Rows Detected"
+          },
+          "valid_rows": {
+            "type": "integer",
+            "title": "Valid Rows"
+          },
+          "invalid_rows": {
+            "type": "integer",
+            "title": "Invalid Rows"
+          },
+          "duplicates": {
+            "type": "integer",
+            "title": "Duplicates"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ImportErrorOut"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows_detected",
+          "valid_rows",
+          "invalid_rows",
+          "duplicates",
+          "errors"
+        ],
+        "title": "ImportValidationOut"
+      },
+      "InboxMessageIn": {
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel",
+          "message",
+          "request_id"
+        ],
+        "title": "InboxMessageIn"
+      },
+      "InboxReadIn": {
+        "properties": {
+          "up_to_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Up To Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "up_to_id"
+        ],
+        "title": "InboxReadIn"
+      },
+      "InboxReadOut": {
+        "properties": {
+          "read": {
+            "type": "integer",
+            "title": "Read"
+          }
+        },
+        "type": "object",
+        "required": [
+          "read"
+        ],
+        "title": "InboxReadOut"
+      },
+      "IncomingOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "lead_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lead Id"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "lead_id",
+          "channel",
+          "message"
+        ],
+        "title": "IncomingOut"
+      },
       "InviteEmailStatus": {
         "type": "string",
         "enum": [
@@ -990,7 +3707,7 @@
           },
           "role": {
             "$ref": "#/components/schemas/UserRole",
-            "default": "member"
+            "default": "certification"
           }
         },
         "type": "object",
@@ -1073,159 +3790,161 @@
         ],
         "title": "InvitePreviewOut"
       },
-      "ItemCountsOut": {
-        "properties": {
-          "todo": {
-            "type": "integer",
-            "title": "Todo"
-          },
-          "doing": {
-            "type": "integer",
-            "title": "Doing"
-          },
-          "done": {
-            "type": "integer",
-            "title": "Done"
-          }
-        },
-        "type": "object",
-        "required": [
-          "todo",
-          "doing",
-          "done"
-        ],
-        "title": "ItemCountsOut"
-      },
-      "ItemIn": {
-        "properties": {
-          "title": {
-            "type": "string",
-            "maxLength": 200,
-            "minLength": 1,
-            "title": "Title"
-          },
-          "notes": {
-            "type": "string",
-            "maxLength": 5000,
-            "title": "Notes",
-            "default": ""
-          },
-          "status": {
-            "$ref": "#/components/schemas/ItemStatus",
-            "default": "todo"
-          }
-        },
-        "type": "object",
-        "required": [
-          "title"
-        ],
-        "title": "ItemIn"
-      },
-      "ItemListOut": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/ItemOut"
-            },
-            "type": "array",
-            "title": "Items"
-          },
-          "counts": {
-            "$ref": "#/components/schemas/ItemCountsOut"
-          }
-        },
-        "type": "object",
-        "required": [
-          "items",
-          "counts"
-        ],
-        "title": "ItemListOut"
-      },
-      "ItemOut": {
+      "LeadCandidateOut": {
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid",
             "title": "Id"
           },
-          "title": {
+          "name": {
             "type": "string",
-            "title": "Title"
+            "title": "Name"
           },
-          "notes": {
+          "email": {
             "type": "string",
-            "title": "Notes"
+            "title": "Email"
           },
-          "status": {
-            "$ref": "#/components/schemas/ItemStatus"
+          "phone": {
+            "type": "string",
+            "title": "Phone"
           },
-          "created_by": {
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "position": {
+            "type": "string",
+            "title": "Position"
+          },
+          "industry": {
+            "type": "string",
+            "title": "Industry"
+          },
+          "certification_selected": {
+            "$ref": "#/components/schemas/Certification"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "phone",
+          "company",
+          "position",
+          "industry",
+          "certification_selected",
+          "summary"
+        ],
+        "title": "LeadCandidateOut",
+        "description": "What marketing sees of a candidate: contact details and the summary, never the CV."
+      },
+      "LeadIn": {
+        "properties": {
+          "candidate_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Created By"
+            "title": "Candidate Id"
+          },
+          "recommended_program": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Recommended Program"
+          },
+          "suggested_message": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Suggested Message",
+            "default": ""
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel",
+            "default": "whatsapp"
+          },
+          "send_to_marketing": {
+            "type": "boolean",
+            "title": "Send To Marketing",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "recommended_program"
+        ],
+        "title": "LeadIn"
+      },
+      "LeadListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LeadOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "LeadListOut"
+      },
+      "LeadOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "potential": {
+            "$ref": "#/components/schemas/LeadPotential"
+          },
+          "recommended_program": {
+            "type": "string",
+            "title": "Recommended Program"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LeadStatus"
+          },
+          "assigned_to": {
+            "type": "string",
+            "title": "Assigned To"
+          },
+          "suggested_message": {
+            "type": "string",
+            "title": "Suggested Message"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
           },
           "created_at": {
             "type": "string",
             "format": "date-time",
             "title": "Created At"
           },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Updated At"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "notes",
-          "status",
-          "created_by",
-          "created_at",
-          "updated_at"
-        ],
-        "title": "ItemOut"
-      },
-      "ItemStatus": {
-        "type": "string",
-        "enum": [
-          "todo",
-          "doing",
-          "done"
-        ]
-      },
-      "ItemUpdateIn": {
-        "properties": {
-          "title": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200,
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Title"
+          "candidate": {
+            "$ref": "#/components/schemas/LeadCandidateOut"
           },
-          "notes": {
+          "last_activity": {
             "anyOf": [
               {
-                "type": "string",
-                "maxLength": 5000
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Notes"
-          },
-          "status": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ItemStatus"
+                "$ref": "#/components/schemas/ActivityOut"
               },
               {
                 "type": "null"
@@ -1234,8 +3953,214 @@
           }
         },
         "type": "object",
-        "title": "ItemUpdateIn",
-        "description": "PATCH: only the fields sent are changed."
+        "required": [
+          "id",
+          "candidate_id",
+          "score",
+          "potential",
+          "recommended_program",
+          "status",
+          "assigned_to",
+          "suggested_message",
+          "channel",
+          "created_at",
+          "candidate",
+          "last_activity"
+        ],
+        "title": "LeadOut"
+      },
+      "LeadPotential": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "LeadRecordOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "potential": {
+            "$ref": "#/components/schemas/LeadPotential"
+          },
+          "recommended_program": {
+            "type": "string",
+            "title": "Recommended Program"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LeadStatus"
+          },
+          "assigned_to": {
+            "type": "string",
+            "title": "Assigned To"
+          },
+          "suggested_message": {
+            "type": "string",
+            "title": "Suggested Message"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "candidate_id",
+          "score",
+          "potential",
+          "recommended_program",
+          "status",
+          "assigned_to",
+          "suggested_message",
+          "channel",
+          "created_at"
+        ],
+        "title": "LeadRecordOut"
+      },
+      "LeadScoreOut": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "potential": {
+            "$ref": "#/components/schemas/LeadPotential"
+          },
+          "breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/ScorePartOut"
+            },
+            "type": "array",
+            "title": "Breakdown"
+          },
+          "programs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Programs"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "potential",
+          "breakdown",
+          "programs",
+          "summary"
+        ],
+        "title": "LeadScoreOut"
+      },
+      "LeadStatus": {
+        "type": "string",
+        "enum": [
+          "new",
+          "ai_qualified",
+          "sent_to_marketing",
+          "contacted",
+          "interested",
+          "converted",
+          "not_interested"
+        ]
+      },
+      "LeadSuggestionOut": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "potential": {
+            "$ref": "#/components/schemas/LeadPotential"
+          },
+          "breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/ScorePartOut"
+            },
+            "type": "array",
+            "title": "Breakdown"
+          },
+          "programs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Programs"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Candidate Id"
+          },
+          "suggested_message": {
+            "type": "string",
+            "title": "Suggested Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "potential",
+          "breakdown",
+          "programs",
+          "summary",
+          "candidate_id",
+          "suggested_message"
+        ],
+        "title": "LeadSuggestionOut"
+      },
+      "LeadUpdateIn": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To"
+          }
+        },
+        "type": "object",
+        "title": "LeadUpdateIn"
       },
       "LoginIn": {
         "properties": {
@@ -1255,6 +4180,190 @@
           "password"
         ],
         "title": "LoginIn"
+      },
+      "MatchOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "assessor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessor Id"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "specialization_score": {
+            "type": "integer",
+            "title": "Specialization Score"
+          },
+          "industry_score": {
+            "type": "integer",
+            "title": "Industry Score"
+          },
+          "certification_score": {
+            "type": "integer",
+            "title": "Certification Score"
+          },
+          "experience_score": {
+            "type": "integer",
+            "title": "Experience Score"
+          },
+          "availability_score": {
+            "type": "integer",
+            "title": "Availability Score"
+          },
+          "capacity_score": {
+            "type": "integer",
+            "title": "Capacity Score"
+          },
+          "reasoning": {
+            "type": "string",
+            "title": "Reasoning"
+          },
+          "assessor": {
+            "$ref": "#/components/schemas/AssessorOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "assessor_id",
+          "score",
+          "specialization_score",
+          "industry_score",
+          "certification_score",
+          "experience_score",
+          "availability_score",
+          "capacity_score",
+          "reasoning",
+          "assessor"
+        ],
+        "title": "MatchOut"
+      },
+      "MatchSummaryOut": {
+        "properties": {
+          "assessor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessor Id"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "assessor": {
+            "$ref": "#/components/schemas/AssessorOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessor_id",
+          "score",
+          "assessor"
+        ],
+        "title": "MatchSummaryOut"
+      },
+      "MatchingListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MatchingRowOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "MatchingListOut"
+      },
+      "MatchingRowOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "certification_selected": {
+            "$ref": "#/components/schemas/Certification"
+          },
+          "assessor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssessorOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/MatchSummaryOut"
+            },
+            "type": "array",
+            "title": "Matches"
+          },
+          "calculated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calculated At"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "company",
+          "certification_selected",
+          "assessor",
+          "matches",
+          "calculated_at",
+          "stale"
+        ],
+        "title": "MatchingRowOut",
+        "description": "One line of the matching review list: no CV and no detailed explanations."
       },
       "MeOut": {
         "properties": {
@@ -1314,6 +4423,13 @@
         "type": "object",
         "title": "MemberUpdateIn"
       },
+      "MessageDirection": {
+        "type": "string",
+        "enum": [
+          "incoming",
+          "outgoing"
+        ]
+      },
       "OkOut": {
         "properties": {
           "ok": {
@@ -1326,6 +4442,40 @@
           "ok"
         ],
         "title": "OkOut"
+      },
+      "RecipientOut": {
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lead Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "program": {
+            "type": "string",
+            "title": "Program"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lead_id",
+          "name",
+          "company",
+          "program",
+          "message"
+        ],
+        "title": "RecipientOut"
       },
       "ResetPasswordIn": {
         "properties": {
@@ -1361,6 +4511,88 @@
           "email"
         ],
         "title": "ResetPreviewOut"
+      },
+      "ScorePartOut": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "points": {
+            "type": "integer",
+            "title": "Points"
+          },
+          "max": {
+            "type": "integer",
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "points",
+          "max"
+        ],
+        "title": "ScorePartOut"
+      },
+      "ScreeningOut": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ScreeningStatus"
+          },
+          "matched": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matched"
+          },
+          "weak": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Weak"
+          },
+          "reasoning": {
+            "type": "string",
+            "title": "Reasoning"
+          },
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "managerial": {
+            "type": "boolean",
+            "title": "Managerial"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "status",
+          "matched",
+          "weak",
+          "reasoning",
+          "skills",
+          "managerial"
+        ],
+        "title": "ScreeningOut"
+      },
+      "ScreeningStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "eligible",
+          "not_eligible"
+        ]
       },
       "SignupIn": {
         "properties": {
@@ -1416,6 +4648,60 @@
           "name"
         ],
         "title": "TenantOut"
+      },
+      "ThreadMessageOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/MessageDirection"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/Channel"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "unread": {
+            "type": "boolean",
+            "title": "Unread"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "direction",
+          "channel",
+          "message",
+          "created_at",
+          "unread"
+        ],
+        "title": "ThreadMessageOut"
+      },
+      "ThreadOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ThreadMessageOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ThreadOut"
       },
       "TokenIn": {
         "properties": {
@@ -1476,7 +4762,8 @@
         "enum": [
           "owner",
           "admin",
-          "member"
+          "certification",
+          "marketing"
         ]
       },
       "UserStatus": {
@@ -1485,6 +4772,30 @@
           "active",
           "suspended"
         ]
+      },
+      "WorkspaceOut": {
+        "properties": {
+          "ai_engine": {
+            "type": "string",
+            "title": "Ai Engine"
+          },
+          "demo_mode": {
+            "type": "boolean",
+            "title": "Demo Mode"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ai_engine",
+          "demo_mode",
+          "provider"
+        ],
+        "title": "WorkspaceOut",
+        "description": "What the settings page shows about this deployment."
       }
     }
   }

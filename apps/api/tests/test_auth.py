@@ -65,7 +65,7 @@ async def test_signup_rejects_a_taken_email_and_a_weak_password(client) -> None:
 
 
 async def test_login_sets_a_cookie_whose_token_is_stored_hashed(db, login) -> None:
-    response = await login("member@demo.test")
+    response = await login("certification@demo.test")
     assert response.status_code == 200
     token = response.cookies[SESSION_COOKIE]
     stored = await db.scalar(
@@ -79,18 +79,18 @@ async def test_login_sets_a_cookie_whose_token_is_stored_hashed(db, login) -> No
 async def test_login_cookie_works_on_a_fresh_client(db) -> None:
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as fresh:
-        payload = {"email": "member@demo.test", "password": DEMO_PASSWORD}
+        payload = {"email": "certification@demo.test", "password": DEMO_PASSWORD}
         assert (await fresh.post("/api/v1/auth/login", json=payload)).status_code == 200
         me = await fresh.get("/api/v1/me")
-    assert me.json()["user"]["email"] == "member@demo.test"
+    assert me.json()["user"]["email"] == "certification@demo.test"
 
 
 async def test_failed_logins_lock_the_email(db, login) -> None:
     for _ in range(5):
-        wrong = await login("member@demo.test", "salah")
+        wrong = await login("certification@demo.test", "salah")
         assert wrong.status_code == 401
         assert wrong.json() == {"detail": "Email atau kata sandi salah"}
-    assert (await login("member@demo.test")).status_code == 429
+    assert (await login("certification@demo.test")).status_code == 429
     assert await count(db, LoginAttempt) == 5
 
 
@@ -101,13 +101,13 @@ async def test_unknown_email_fails_like_a_wrong_password(login) -> None:
 
 
 async def test_logout_ends_the_session(client, login) -> None:
-    headers = session_of(await login("member@demo.test"))
+    headers = session_of(await login("certification@demo.test"))
     assert (await client.post("/api/v1/auth/logout", headers=headers)).status_code == 200
     assert (await client.get("/api/v1/me", headers=headers)).status_code == 401
 
 
 async def test_expired_session_is_rejected(client, login, clock) -> None:
-    headers = session_of(await login("member@demo.test"))
+    headers = session_of(await login("certification@demo.test"))
     clock.shift(timedelta(hours=13))
     response = await client.get("/api/v1/me", headers=headers)
     assert response.status_code == 401
@@ -119,17 +119,19 @@ async def test_expired_session_is_rejected(client, login, clock) -> None:
 
 async def test_password_reset_works_once_and_lifts_the_lockout(client, login) -> None:
     for _ in range(5):
-        await login("member@demo.test", "salah")
-    sent = await client.post("/api/v1/auth/forgot-password", json={"email": "member@demo.test"})
+        await login("certification@demo.test", "salah")
+    sent = await client.post(
+        "/api/v1/auth/forgot-password", json={"email": "certification@demo.test"}
+    )
     assert sent.status_code == 200
-    token = link_token("member@demo.test")
+    token = link_token("certification@demo.test")
     preview = await client.post("/api/v1/auth/reset-password/preview", json={"token": token})
-    assert preview.json() == {"email": "member@demo.test"}
+    assert preview.json() == {"email": "certification@demo.test"}
 
     payload = {"token": token, "password": "BaruSekali1"}
     reset = await client.post("/api/v1/auth/reset-password", json=payload)
     assert reset.status_code == 200
-    assert (await login("member@demo.test", "BaruSekali1")).status_code == 200
+    assert (await login("certification@demo.test", "BaruSekali1")).status_code == 200
     again = await client.post("/api/v1/auth/reset-password", json=payload)
     assert again.status_code == 410
 
@@ -141,8 +143,8 @@ async def test_forgot_password_for_an_unknown_email_sends_nothing(client) -> Non
 
 
 async def test_change_password_keeps_this_session_and_ends_the_others(client, login) -> None:
-    other = session_of(await login("member@demo.test"))
-    current = session_of(await login("member@demo.test"))
+    other = session_of(await login("certification@demo.test"))
+    current = session_of(await login("certification@demo.test"))
     wrong = await client.post(
         "/api/v1/auth/change-password",
         headers=current,
@@ -169,21 +171,21 @@ async def test_an_invite_is_previewed_and_accepted_into_the_inviting_tenant(
     invite = await client.post(
         "/api/v1/invites",
         headers=admin,
-        json={"name": "Rina Baru", "email": "rina@demo.test", "role": "member"},
+        json={"name": "Rina Baru", "email": "rina@demo.test", "role": "certification"},
     )
     assert invite.status_code == 200
     assert invite.json()["email_status"] == "sent"
     token = link_token("rina@demo.test")
 
     preview = await client.post("/api/v1/auth/accept-invite/preview", json={"token": token})
-    assert preview.json()["company"] == "PT Contoh Demo"
-    assert preview.json()["invited_by"] == "Adi Admin"
+    assert preview.json()["company"] == "LSP MKS"
+    assert preview.json()["invited_by"] == "Alex Morgan"
 
     accepted = await client.post(
         "/api/v1/auth/accept-invite", json={"token": token, "password": "Bergabung1"}
     )
     assert accepted.status_code == 200
-    assert accepted.json()["tenant"]["name"] == "PT Contoh Demo"
+    assert accepted.json()["tenant"]["name"] == "LSP MKS"
     members = await client.get("/api/v1/members", headers=session_of(accepted))
     assert "rina@demo.test" in [m["email"] for m in members.json()["items"]]
 
@@ -196,7 +198,7 @@ async def test_an_expired_or_unknown_invite_is_refused(client, login_headers, cl
     await client.post(
         "/api/v1/invites",
         headers=admin,
-        json={"name": "Rina Baru", "email": "rina@demo.test", "role": "member"},
+        json={"name": "Rina Baru", "email": "rina@demo.test", "role": "certification"},
     )
     token = link_token("rina@demo.test")
     unknown = await client.post("/api/v1/auth/accept-invite/preview", json={"token": "x"})
@@ -207,7 +209,7 @@ async def test_an_expired_or_unknown_invite_is_refused(client, login_headers, cl
 
 
 async def test_cookie_token_is_never_the_stored_value(client, db, login_headers) -> None:
-    headers = await login_headers("member@demo.test")
+    headers = await login_headers("certification@demo.test")
     token = headers["Cookie"].split("=", 1)[1]
     assert headers == session_cookie(token)
     stored = (await db.scalars(select(AuthSession.token_hash))).all()

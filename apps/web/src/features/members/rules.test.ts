@@ -3,7 +3,7 @@ import { invitableRoles, memberActions, updateError } from "./rules";
 
 const owner = { id: "o", role: "owner" as const };
 const admin = { id: "a", role: "admin" as const };
-const member = { id: "m", role: "member" as const };
+const member = { id: "m", role: "certification" as const };
 
 describe("updateError", () => {
   it("refuses changes to yourself", () => {
@@ -15,8 +15,10 @@ describe("updateError", () => {
   it("lets only an owner touch or grant the owner role", () => {
     const base = { actorRole: "admin" as const, isSelf: false };
     expect(updateError({ ...base, targetRole: "owner", newRole: null })).toMatch(/owner/);
-    expect(updateError({ ...base, targetRole: "member", newRole: "owner" })).toMatch(/owner/);
-    expect(updateError({ ...base, targetRole: "member", newRole: "admin" })).toBeNull();
+    expect(updateError({ ...base, targetRole: "certification", newRole: "owner" })).toMatch(
+      /owner/,
+    );
+    expect(updateError({ ...base, targetRole: "certification", newRole: "admin" })).toBeNull();
     expect(
       updateError({ actorRole: "owner", isSelf: false, targetRole: "owner", newRole: "admin" }),
     ).toBeNull();
@@ -33,13 +35,16 @@ describe("memberActions", () => {
   });
 
   it("lets an admin manage non-owners without granting owner", () => {
-    expect(memberActions(admin, member)).toEqual({ roles: ["admin"], canChangeStatus: true });
+    expect(memberActions(admin, member)).toEqual({
+      roles: ["admin", "marketing"],
+      canChangeStatus: true,
+    });
     expect(memberActions(admin, owner)).toEqual({ roles: [], canChangeStatus: false });
   });
 
   it("lets an owner set any other role", () => {
     expect(memberActions(owner, member)).toEqual({
-      roles: ["owner", "admin"],
+      roles: ["owner", "admin", "marketing"],
       canChangeStatus: true,
     });
   });
@@ -47,7 +52,7 @@ describe("memberActions", () => {
 
 describe("invitableRoles", () => {
   it("keeps the owner role for owners", () => {
-    expect(invitableRoles("owner")).toEqual(["owner", "admin", "member"]);
-    expect(invitableRoles("admin")).toEqual(["admin", "member"]);
+    expect(invitableRoles("owner")).toEqual(["owner", "admin", "certification", "marketing"]);
+    expect(invitableRoles("admin")).toEqual(["admin", "certification", "marketing"]);
   });
 });

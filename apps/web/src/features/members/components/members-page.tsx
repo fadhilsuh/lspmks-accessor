@@ -68,7 +68,11 @@ export function MembersPage() {
                   <span className="truncate text-sm text-muted-foreground">{member.email}</span>
                 </div>
                 <div className="flex flex-wrap justify-end gap-1.5">
-                  <Badge variant={member.role === "member" ? "outline" : "secondary"}>
+                  <Badge
+                    variant={
+                      member.role === "owner" || member.role === "admin" ? "secondary" : "outline"
+                    }
+                  >
                     {roleLabels[member.role]}
                   </Badge>
                   {member.status === "suspended" && (

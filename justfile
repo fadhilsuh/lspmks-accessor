@@ -47,6 +47,3 @@ revision message:
 seed:
     cd {{api}} && uv run python -m app.seed --if-empty
 
-# Scaffold a domain from the items example: just new-module project [projects]
-new-module singular plural="":
-    scripts/new-module.sh {{singular}} {{plural}}

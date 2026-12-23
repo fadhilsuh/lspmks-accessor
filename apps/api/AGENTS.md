@@ -30,7 +30,7 @@ Run from the repo root with `just` (it loads `.env`), or from `apps/api` with `u
   When two modules need each other, move the shared part down (example: `Invitation` lives in `members` because `auth` imports `members`).
 - `core` is generic: no domain logic, never imports `modules`. Import-linter (`[tool.importlinter]` in `pyproject.toml`) enforces that and forbids cycles between modules.
 - Across modules, import only `modules.<x>.service`, `.schemas`, `.models` or `.rules`.
-- Thin routers: check the role, call the service, return a schema. Business rules and ORM queries go in `service.py`; pure logic without I/O goes in `rules.py` with unit tests. Reference module: `modules/items/`; smallest module: `modules/audit/`.
+- Thin routers: check the role, call the service, return a schema. Business rules and ORM queries go in `service.py`; pure logic without I/O goes in `rules.py` with unit tests. Reference module: `modules/assessors/`; smallest module: `modules/audit/`.
 - At most 600 lines per file (`tests/test_file_lengths.py`).
 
 ## Async
@@ -109,9 +109,11 @@ Code, comments, config and commit messages are in English. User-facing text (API
 
 ## Adding a module
 
-1. Run `just new-module <name>` from the root. It copies `items` on both sides with the names replaced; trim what you do not need.
-2. Check the model. Then run `just migrate`, `just revision "<name>"`, review the revision, and run `just migrate` again plus `uv run alembic check`.
-3. Register the router in `main.py` (one line in the router tuple).
-4. Adapt the tests, then run `just gen` and `just check`.
+1. Create `modules/<plural>/` with models, schemas, service, router (and `rules.py` for pure logic), following `modules/assessors/`.
+2. Run `just revision "<name>"`, review the revision, then `just migrate` and `uv run alembic check`.
+3. Register the router in `main.py` (one entry in `ROUTERS`).
+4. Add tests, then run `just gen` and `just check`.
+
+Modules depend in one direction: `activity` ← `assessors` ← `candidates` ← `leads` ← `messaging` ← `dashboard`; `demo` sits on top.
 
 **Done when:** `just check` is green, `alembic check` is clean, and `openapi.json` plus the generated client are committed.

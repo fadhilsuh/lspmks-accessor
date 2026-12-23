@@ -1,5 +1,6 @@
 "use client";
 
+import { canManageMembers } from "@/features/members/rules";
 import { roleLabels } from "@/features/members/types";
 import { errorMessage } from "@/shared/api/client";
 import { useGetMe } from "@/shared/api/generated";
@@ -9,6 +10,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { ErrorState, LoadingState } from "@/shared/ui/query-state";
 import { AuditLogList } from "./audit-log-list";
 import { ChangePasswordForm } from "./change-password-form";
+import { WorkspacePanel } from "./workspace-panel";
 
 export function SettingsPage() {
   const me = useGetMe();
@@ -57,17 +59,18 @@ export function SettingsPage() {
               <ChangePasswordForm />
             </CardContent>
           </Card>
-          {me.data.user.role !== "member" && (
+          {canManageMembers(me.data.user.role) && (
             <Card>
               <CardHeader>
-                <CardTitle>Log aktivitas</CardTitle>
-                <CardDescription>Aktivitas terbaru di workspace.</CardDescription>
+                <CardTitle>Log audit</CardTitle>
+                <CardDescription>Perubahan akun dan keamanan terbaru.</CardDescription>
               </CardHeader>
               <CardContent>
                 <AuditLogList />
               </CardContent>
             </Card>
           )}
+          <WorkspacePanel canReset={canManageMembers(me.data.user.role)} />
         </>
       )}
     </div>

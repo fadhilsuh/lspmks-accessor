@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Prototyping skeleton: a Next.js web app (`apps/web`) and a FastAPI API (`apps/api`) on PostgreSQL, multi-tenant (one company = one tenant). Commands live in the root `justfile` (`just` lists them).
+LSP MKS certification intelligence (candidate screening, assessor matching, lead marketing): a Next.js web app (`apps/web`) and a FastAPI API (`apps/api`) on PostgreSQL, multi-tenant (one company = one tenant). Commands live in the root `justfile` (`just` lists them).
 
 ## Conventions
 
@@ -13,7 +13,7 @@ Prototyping skeleton: a Next.js web app (`apps/web`) and a FastAPI API (`apps/ap
 - API code rules: `apps/api/AGENTS.md`. Read it before changing `apps/api`.
 - Web code rules: `apps/web/AGENTS.md`. Read it before changing `apps/web`.
 - Architecture decisions: `docs/adr/`. Where the skeleton came from, what was left out and what was deferred: `docs/plans/2026-10-25-001-skeleton-from-teamku-plan.md` (read it before reshaping the skeleton itself). Domain terms: `GLOSSARY.md`. Product context: `PRODUCT.md`. Visual rules: `DESIGN.md`.
-- New domain: `just new-module <name>` copies the `items` example on both sides; delete `items` once your prototype has its own module. The full walkthrough (scaffold to screen, removing `items`, troubleshooting) is `docs/getting-started.md`.
+- New domain: follow the layout of `modules/assessors` and `features/assessors`; see `docs/getting-started.md`.
 
 ## Claude Code plugins
 
