@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment: {POSTGRES_DB: app, POSTGRES_USER: app, POSTGRES_PASSWORD: app}
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      # PG18 images keep PGDATA under /var/lib/postgresql/18/docker; mount the parent.
+      - postgres_data:/var/lib/postgresql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U app -d app"], interval: 2s, timeout: 3s, retries: 15}
+
+  # `docker compose --profile full up --build`: the whole stack from the production images.
+  api:
+    profiles: [full]
+    build: apps/api
+    ports: ["8000:8000"]
+    environment:
+      APP_DATABASE_URL: postgresql+psycopg://app:app@postgres:5432/app
+    depends_on: {postgres: {condition: service_healthy}}
+  web:
+    profiles: [full]
+    build: {context: apps/web, args: {API_ORIGIN: "http://api:8000"}}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  postgres_data:

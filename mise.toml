@@ -1,0 +1,6 @@
+# `mise install` sets up the toolchain; Python itself comes from uv (apps/api/.python-version).
+# Docker is the only other requirement.
+[tools]
+node = "24"     # apps/web/package.json engines
+uv = "0.13.3"   # keep in step with apps/api/Dockerfile, .github/workflows/api.yml and the uv_build pin
+just = "1"
