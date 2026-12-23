@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Upload } from "lucide-react";
+import { Download, Plus, Upload } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { errorMessage } from "@/shared/api/client";
@@ -16,15 +16,18 @@ import { Stat } from "@/shared/ui/stat";
 import { Table } from "@/shared/ui/table";
 import { filterAssessors, loadPercent } from "../filters";
 import { availabilities, availabilityLabels, availabilityVariants } from "../types";
+import { CreateAssessorDialog } from "./create-dialog";
 import { ImportDialog } from "./import-dialog";
 
 export function AssessorsPage() {
   const [search, setSearch] = useState("");
   const [availability, setAvailability] = useState("");
   const [importing, setImporting] = useState(false);
+  const [adding, setAdding] = useState(false);
   const list = useListAssessors();
   const all = list.data?.items ?? [];
   const visible = filterAssessors(all, search, availability);
+  const filtered = Boolean(search.trim() || availability);
 
   return (
     <div className="flex flex-col gap-6">
@@ -32,10 +35,16 @@ export function AssessorsPage() {
         title="Database asesor"
         description="Keahlian dan kapasitas yang tepat untuk kandidat Anda."
         action={
-          <Button onClick={() => setImporting(true)}>
-            <Upload aria-hidden />
-            Impor Excel / CSV
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => setImporting(true)}>
+              <Upload aria-hidden />
+              Impor Excel / CSV
+            </Button>
+            <Button onClick={() => setAdding(true)}>
+              <Plus aria-hidden />
+              Tambah asesor
+            </Button>
+          </div>
         }
       />
       <Button asChild variant="link" className="self-start px-0">
@@ -92,7 +101,25 @@ export function AssessorsPage() {
             {visible.length === 0 ? (
               <EmptyState
                 title="Tidak ada asesor"
-                description="Ubah filter atau impor database asesor."
+                description={
+                  filtered
+                    ? "Ubah filter untuk melihat asesor lain."
+                    : "Tambah satu asesor atau impor file Excel / CSV."
+                }
+                action={
+                  filtered ? undefined : (
+                    <div className="mt-2 flex flex-wrap justify-center gap-2">
+                      <Button variant="outline" onClick={() => setImporting(true)}>
+                        <Upload aria-hidden />
+                        Impor Excel / CSV
+                      </Button>
+                      <Button onClick={() => setAdding(true)}>
+                        <Plus aria-hidden />
+                        Tambah asesor
+                      </Button>
+                    </div>
+                  )
+                }
               />
             ) : (
               <Table
@@ -136,6 +163,7 @@ export function AssessorsPage() {
         </>
       )}
       {importing && <ImportDialog onClose={() => setImporting(false)} />}
+      {adding && <CreateAssessorDialog onClose={() => setAdding(false)} />}
     </div>
   );
 }

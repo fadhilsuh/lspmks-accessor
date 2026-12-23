@@ -1,10 +1,12 @@
 import uuid
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic_core import PydanticCustomError
 
 from app.modules.assessors.models import AssessorAvailability
 
 PHONE_PATTERN = r"^\+?[0-9 ()-]{8,25}$"
+CAPACITY_RANGE = "Kapasitas maksimum harus antara 1 dan 1000"
 
 
 class AssessorIn(BaseModel):
@@ -24,6 +26,26 @@ class AssessorIn(BaseModel):
     @classmethod
     def lower_email(cls, value: str) -> str:
         return value.lower()
+
+    @field_validator("max_candidates", mode="before")
+    @classmethod
+    def capacity_in_range(cls, value: object) -> object:
+        # Spreadsheet cells arrive as strings; reject out-of-range values in Indonesian
+        # before the numeric Field constraints produce an English message.
+        if isinstance(value, bool) or value is None or value == "":
+            return value
+        if isinstance(value, int):
+            number = value
+        elif isinstance(value, str):
+            text = value.strip()
+            if not text.lstrip("-").isdigit():
+                return value
+            number = int(text)
+        else:
+            return value
+        if number < 1 or number > 1000:
+            raise PydanticCustomError("capacity", CAPACITY_RANGE)
+        return number
 
     @field_validator("availability", mode="before")
     @classmethod

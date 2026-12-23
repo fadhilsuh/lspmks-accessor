@@ -34,6 +34,45 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "assessors"
+        ],
+        "summary": "Create Assessor",
+        "operationId": "create_assessor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessorIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessorOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/assessor-template": {
@@ -2829,6 +2868,7 @@
           "assessor_matched",
           "no_assessor_capacity",
           "assessor_assigned",
+          "assessor_created",
           "assessor_updated",
           "assessors_imported",
           "cv_uploaded",

@@ -17,6 +17,7 @@ type ActivityAction = Literal[
     "assessor_matched",
     "no_assessor_capacity",
     "assessor_assigned",
+    "assessor_created",
     "assessor_updated",
     "assessors_imported",
     "cv_uploaded",

@@ -20,6 +20,7 @@ from app.modules.assessors.schemas import (
 
 NOT_FOUND = "Asesor tidak ditemukan"
 IMPORT_NOT_FOUND = "Berkas impor tidak ditemukan"
+DUPLICATE_EMAIL = "Asesor dengan email ini sudah ada"
 PREVIEW_ROWS = 5
 
 
@@ -31,6 +32,17 @@ async def get_assessor(db: AsyncSession, assessor_id: uuid.UUID) -> Assessor:
     assessor = await db.get(Assessor, assessor_id)
     if assessor is None:
         raise HTTPException(404, NOT_FOUND)
+    return assessor
+
+
+async def create_assessor(db: AsyncSession, user: User, payload: AssessorIn) -> Assessor:
+    taken = await db.scalar(select(Assessor.id).where(Assessor.email == payload.email))
+    if taken:
+        raise HTTPException(409, DUPLICATE_EMAIL)
+    assessor = Assessor(**payload.model_dump())
+    db.add(assessor)
+    log(db, "assessor_created", user=user, details={"assessor": assessor.name})
+    await db.flush()
     return assessor
 
 
